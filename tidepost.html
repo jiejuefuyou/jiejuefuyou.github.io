@@ -1,21 +1,80 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>潮汐邮局 · 支持与隐私说明</title>
-  <style>
-    body{margin:0;background:#f5f9f7;color:#153857;font:16px/1.82 -apple-system,"PingFang SC",sans-serif}
-    main,header div{max-width:680px;margin:auto;padding:1.5rem}
-    header{background:linear-gradient(120deg,#123955,#046a83);color:#fff}
-    h1{margin:.3em 0;font-size:2.2rem}h2{margin-top:1.6em}h3{margin-bottom:0;font-size:1.1rem}
-    p{margin:.5em 0 1.2em} a{color:#096780;text-underline-offset:.2em}header a{color:#ffda80}
-    small{letter-spacing:.15em}nav{display:flex;gap:1.5em}hr{border:.5px solid #c4d9d5;margin:2rem 0}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>潮汐邮局 · 支持与隐私说明</title>
+<script>
+(() => {
+  const titles = {"zh-Hans": "潮汐邮局 · 支持与隐私说明", "ja": "潮風郵便局 · サポートとプライバシー", "en": "Tidepost · Support and privacy"};
+  const aliases = new Map([["zh","zh-Hans"],["ja","ja"],["en","en"]]);
+  const match = value => aliases.get((value || "").toLowerCase().split(/[-_]/)[0]);
+  const preference = match(new URLSearchParams(location.search).get("lang"));
+  const browsers = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const language = preference || browsers.map(match).find(Boolean) || "en";
+  document.documentElement.lang = language;
+  document.documentElement.dataset.localized = "true";
+  document.title = titles[language];
+})();
+</script>
+<style>
+:root{--paper:#f6faf9;--ink:#133a50;--link:#086481;--a:#103452;--b:#05677b;--gold:#ffe09a;font:100%/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+main,.wrap,footer{max-width:49rem;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,2.75rem)}
+header{color:white;background:radial-gradient(ellipse at 88% 15%,#ffffff16,transparent 55%),linear-gradient(127deg,var(--a),var(--b));padding-block:1.3rem 2rem}
+.top,.brand,nav,.languages{display:flex;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.brand{font-size:.82rem;letter-spacing:.13em;font-weight:700;gap:.8rem;color:var(--gold)}
+svg{width:2.6rem;height:2.6rem}
+.languages{gap:.1rem;font-size:.9rem}
+.languages a{padding:.45rem .7rem;text-decoration:none;border-radius:.5rem;color:white}
+.languages a:hover,.languages a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
+.languages a[aria-current]{background:var(--gold);color:var(--ink);font-weight:700}
+nav{gap:.65rem 1.25rem}
+a{text-underline-offset:.24em;text-decoration-thickness:1px;color:var(--link)}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:.22rem}
+header a{color:var(--gold)}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1,h2{font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif}
+h1{font-size:clamp(2.2rem,7.5vw,3.4rem);margin:0}
+header p{font-size:1.07rem;margin:.5rem 0 1.45rem}
+section{padding-block:clamp(1.8rem,5vw,3rem)}
+section+section,footer{border-top:1px solid #163f492b}
+h2{margin:0;font-size:1.8rem}
+h3{margin:1.8rem 0 .5rem;font-size:1.14rem}
+p{margin:.5rem 0 0}
+p+p{margin-top:1.05rem}
+small{display:block;color:#45626a;margin:.5rem 0 1.2rem}
+footer{padding-block:1.35rem 2rem;font-size:.95rem}
+html[data-localized][lang="zh-Hans"] .translation:not([lang="zh-Hans"]),
+html[data-localized][lang="ja"] .translation:not([lang="ja"]),
+html[data-localized][lang="en"] .translation:not([lang="en"]){display:none}
+html:not([data-localized]) .translation+.translation{margin-top:2rem}
+html:not([data-localized]) .languages{display:none}
+@media print{header,header a,.brand{background:white;color:var(--ink)}.languages,nav{display:none}section{padding-block:1rem}h2,h3{break-after:avoid}}
+</style>
 </head>
-<body><header><div><small>TIDEPOST · iPhone</small><h1>潮汐邮局</h1>
-  <p>海岛来信，等你送达。</p><nav><a href="#support">游戏支持</a><a href="#privacy">隐私政策</a><a href="mailto:jiejuefuyou@gmail.com">联系开发者</a></nav></div></header>
+<body>
+<header><div class="wrap">
+<div class="top">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 40h46l-9 10H18ZM31 7v28H10ZM37 17v18h15Z"/><path d="M6 55Q13 61 20 55Q27 61 34 55Q41 61 48 55Q53 59 58 55M49 5v10M44 10h10"/></svg>TIDEPOST · iPhone</div>
+<div class="languages" role="group" aria-label="语言 · 言語 · Language">
+<a href="?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
+<a href="?lang=en" lang="en" hreflang="en">English</a>
+</div>
+</div>
+<div class="translation" lang="zh-Hans"><h1>潮汐邮局</h1><p>海岛来信，等你送达。</p><nav><a href="#support">游戏支持</a><a href="#privacy">隐私政策</a><a href="mailto:jiejuefuyou@gmail.com">联系开发者</a></nav></div>
+<div class="translation" lang="ja"><h1>潮風郵便局</h1><p>島から島へ、小さな船で手紙を届けよう。</p><nav><a href="#support">ゲームサポート</a><a href="#privacy">プライバシーポリシー</a><a href="mailto:jiejuefuyou@gmail.com">お問い合わせ</a></nav></div>
+<div class="translation" lang="en"><h1>Tidepost</h1><p>A little boat, a bag of letters and a lighthouse to find.</p><nav><a href="#support">Game support</a><a href="#privacy">Privacy policy</a><a href="mailto:jiejuefuyou@gmail.com">Contact the developer</a></nav></div>
+</div></header>
 <main>
-<section id="support"><h2>游戏支持</h2>
+<section id="support">
+<div class="translation" lang="zh-Hans"><h2>游戏支持</h2>
 <h3>怎样停船和投递？</h3>
 <p>上下左右划动，小船会停在海图边缘、礁石前或金色浮标上。遇到漩涡时，小船会从另一端沿原方向继续航行。收齐信件后，船必须停在灯塔上。第一关先向右，再向上。</p>
 <h3>提示用完了，能继续玩吗？</h3>
@@ -23,9 +82,28 @@
 <h3>如何恢复通行证？</h3>
 <p>灯塔通行证为一次性非消耗型购买。请登录原购买所用的 Apple 账户，联网后进入「船坞」，选择「恢复购买」。这会恢复无限提示与星灯号，不会恢复其他设备上的游戏进度。已退款或撤销的购买不能恢复。可通过 <a href="https://reportaproblem.apple.com/">Apple 处理购买问题</a>。</p>
 <h3>遇到其他问题</h3>
-<p>请发邮件至 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，注明设备型号、iOS 版本、关卡和问题出现前的操作。请勿发送密码、验证码或付款资料。</p>
-</section><hr>
-<section id="privacy"><h2>隐私政策</h2><small>更新于 2026 年 12 月 12 日</small>
+<p>请发邮件至 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，注明设备型号、iOS 版本、关卡和问题出现前的操作。请勿发送密码、验证码或付款资料。</p></div>
+<div class="translation" lang="ja"><h2>ゲームサポート</h2>
+<h3>船を止めて手紙を届けるには？</h3>
+<p>上下左右にスワイプすると、船は海図の端、岩礁の手前、または金色のブイで止まります。渦に入ると、もう一方の渦から同じ向きに進みます。手紙をすべて集めてから、灯台で船を止めましょう。最初のステージでは右、次に上へ進んでください。</p>
+<h3>ヒントがなくても遊べますか？</h3>
+<p>すべてのステージを無料で遊べます。手を戻したり、最初からやり直したりするのも無料です。ステージ5、10、15と、5ステージごとに初クリアでヒントを1回、「今日の挑戦」の初クリアで毎日2回獲得できます。日付が変わって最初に開いたときにも1回分が補充されます。希望する場合は、リワード広告を最後まで見て条件を満たし、広告を閉じるとヒントが3回分増えます。広告や通信が利用できなくてもプレイできます。</p>
+<h3>灯台パスを復元するには？</h3>
+<p>灯台パスは一度だけ購入する買い切り商品です。購入時と同じApple Accountでサインインし、インターネットに接続して「船着き場」から「購入を復元」を選択してください。無制限のヒントと星あかり号が使えるようになり、新たな広告の読み込みが止まります。ほかの端末の進行状況は復元されません。返金済みまたは取り消された購入は復元できません。お支払いについては<a href="https://reportaproblem.apple.com/">Appleの窓口</a>をご利用ください。</p>
+<h3>その他のお問い合わせ</h3>
+<p>端末の機種、iOSのバージョン、ステージ番号、問題が起こる直前の操作を添えて、<a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> にご連絡ください。パスワード、認証コード、お支払い情報は送らないでください。</p></div>
+<div class="translation" lang="en"><h2>Game support</h2>
+<h3>How do I stop the boat and deliver the mail?</h3>
+<p>Swipe up, down, left or right. The boat stops at the edge of the chart, just before a reef or on a golden buoy. Enter a whirlpool and you’ll sail out of its partner in the same direction. Collect every letter, then come to a stop on the lighthouse. On the first level, swipe right, then up.</p>
+<h3>Can I keep playing without hints?</h3>
+<p>Every level is free to play. Undo and restart are free too. Earn one hint on your first clear of levels 5, 10, 15 and so on, plus two the first time you finish each day’s Daily challenge. You also get one when you return on a new day. If you choose to watch a rewarded ad, finish it and close it to receive three hints once the reward is confirmed. You can still play offline or when ads are unavailable.</p>
+<h3>How do I restore the Lighthouse Pass?</h3>
+<p>The Lighthouse Pass is a one-time purchase. Sign in with the Apple Account you used to buy it. Connect to the internet, open Dock and choose Restore purchases. This restores unlimited hints and the Starlight boat and stops new ad requests. It won’t bring back progress from another device. Refunded or revoked purchases can’t be restored. For billing issues, <a href="https://reportaproblem.apple.com/">contact Apple</a>.</p>
+<h3>Need more help?</h3>
+<p>Email <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> with your device model, iOS version, level number and what you did just before the issue. Please leave out passwords, verification codes and payment details.</p></div>
+</section>
+<section id="privacy">
+<div class="translation" lang="zh-Hans"><h2>隐私政策</h2><small>更新于 2026 年 12 月 12 日</small>
 <p>本说明适用于《潮汐邮局》iPhone 版。无需注册游戏账户。我们不会要求你授予相机、麦克风、通讯录或精确定位权限。</p>
 <h3>本机数据</h3>
 <p>关卡成绩、主线进度、每日记录、提示次数、船只外观和设置保存在本机。游戏没有开发者运营的云端存档或玩家排行榜。删除 App 及其数据可清除本机记录，系统备份由你自行管理。</p>
@@ -33,5 +111,41 @@
 <p>你可以不看广告。打开船坞或提示补给窗口时，未买断的玩家可能会收到 Google 同意管理提示，随后应用在允许时准备激励广告。只有主动选择才能播放。应用请求非个性化广告并禁用广告 SDK 的发布商第一方 ID 和粗略位置自动采集。已确认拥有通行证后，不再加载新广告。</p>
 <p>为投放、统计、诊断和防范无效流量，Google Mobile Ads、User Messaging Platform 及适用广告合作方可能处理 IP 地址及由此推断的大致位置、设备标识符、广告展示与互动、性能、同意选择和崩溃信息。非个性化广告仍可能涉及上述处理。若适用，可在「设置 → 广告隐私选项」更改选择。了解 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用合作方应用的数据</a>及<a href="https://policies.google.com/privacy?hl=zh-CN">信息保存和管理方式</a>。</p>
 <h3>购买与支持</h3>
-<p>Apple 处理付款。游戏通过 StoreKit 核实交易和权益，无需取得你的支付卡信息。请参阅 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。若你主动联系支持，我们会使用你的邮箱和来信内容处理请求，仅在提供支持和满足适用义务所需的时间内保留。请通过上面的支持邮箱提出查询、更正、删除等请求。对于独立第三方处理的信息，也可通过其隐私政策中的渠道提出请求。</p>
-</section></main></body></html>
+<p>Apple 处理付款。游戏通过 StoreKit 核实交易和权益，无需取得你的支付卡信息。请参阅 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。若你主动联系支持，我们会使用你的邮箱和来信内容处理请求，仅在提供支持和满足适用义务所需的时间内保留。请通过上面的支持邮箱提出查询、更正、删除等请求。对于独立第三方处理的信息，也可通过其隐私政策中的渠道提出请求。</p></div>
+<div class="translation" lang="ja"><h2>プライバシーポリシー</h2><small>更新日 2026年12月12日</small>
+<p>この説明はiPhone版『潮風郵便局』に適用されます。ゲームのアカウント登録は必要ありません。カメラ、マイク、連絡先、正確な位置情報へのアクセス許可は求めません。</p>
+<h3>端末に保存する情報</h3>
+<p>ステージの成績、進行状況、毎日のプレイ記録、ヒント数、船の外観、設定は端末内に保存されます。開発者が運営するクラウドセーブやランキングはありません。アプリとそのデータを削除すると端末内の記録を消去できます。システムのバックアップはご自身で管理してください。</p>
+<h3>広告とプライバシー設定</h3>
+<p>広告の視聴は任意です。パスをお持ちでない場合、「船着き場」やヒント補充の画面を開くと、Googleの同意確認画面が表示されることがあります。許可されている場合にリワード広告を準備し、ご自身で選択した場合のみ再生します。アプリはパーソナライズされていない広告をリクエストし、広告SDKのパブリッシャーのファーストパーティIDと、おおよその位置情報の自動収集を無効にします。パスの保有を確認した後は新たな広告を読み込みません。</p>
+<p>広告配信、効果測定、診断、不正なトラフィックの防止のため、Google Mobile Ads、User Messaging Platformおよび該当する広告パートナーは、IPアドレスとそこから推定される地域、端末識別子、広告の表示や操作、パフォーマンス、同意に関する選択、クラッシュ情報を処理することがあります。パーソナライズされていない広告でも同様です。対象となる場合は「設定」内の「広告のプライバシー設定」で選択を変更できます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるパートナーアプリの情報利用</a>と<a href="https://policies.google.com/privacy?hl=ja">データの保存と管理</a>をご覧ください。</p>
+<h3>購入とお問い合わせ</h3>
+<p>決済はAppleが行います。ゲームはStoreKitで取引と購入状況を確認し、カード情報を受け取りません。<a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>もご覧ください。お問い合わせの際は、ご返信と問題の解決にメールアドレスとご連絡内容を使用します。サポートと適用される義務の履行に必要な期間のみ保管します。情報の確認、訂正、削除などは上記の窓口にご連絡ください。独立した第三者が処理する情報については、各社のプライバシーポリシーに記載の窓口にもご相談いただけます。</p></div>
+<div class="translation" lang="en"><h2>Privacy policy</h2><small>Updated December 12, 2026</small>
+<p>This policy covers Tidepost for iPhone. You don’t need a game account. The game doesn’t ask for access to your camera, microphone, contacts or precise location.</p>
+<h3>Data on your device</h3>
+<p>Your scores, progress, daily records, hint balance, boat appearance and settings stay on your device. The developer runs no cloud saves or player leaderboards. Delete the app and its data to clear local records. You manage system backups separately.</p>
+<h3>Ads and your choices</h3>
+<p>Watching ads is optional. If you don’t own the pass, opening Dock or the hint refill screen may bring up Google’s consent form. The app then prepares a rewarded ad when permitted. It plays only if you choose to watch it. The app requests non-personalized ads and disables the ad SDK’s publisher first-party ID and automatic coarse location collection. Once the game confirms your pass, it stops loading new ads.</p>
+<p>Google Mobile Ads, User Messaging Platform and relevant ad partners may process your IP address and approximate location inferred from it, device identifiers, ad impressions and interactions, performance data, consent choices and crash reports. They use these to deliver and measure ads, diagnose issues and prevent invalid traffic. This may also apply to non-personalized ads. Where available, change your choices in Settings under Ad privacy options. Read <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from partner apps</a> and <a href="https://policies.google.com/privacy?hl=en">how it retains and manages data</a>.</p>
+<h3>Purchases and support</h3>
+<p>Apple handles payments. The game uses StoreKit to verify transactions and entitlements without receiving your card details. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. If you contact us, we use your email address and message to respond. We keep them only as long as necessary to provide support and meet applicable obligations. To request access, correction or deletion, use the support email above. For information handled independently by third parties, you can also use the contact channels in their privacy policies.</p></div>
+</section>
+</main>
+<footer><a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a></footer>
+<script>
+(() => {
+  const links = document.querySelectorAll(".languages a");
+  for (const link of links) {
+    if (link.lang === document.documentElement.lang) link.setAttribute("aria-current","page");
+  }
+  function retainSection() {
+    const hash = ["#support","#privacy"].includes(location.hash) ? location.hash : "";
+    for (const link of links) link.href = "?lang=" + link.lang + hash;
+  }
+  retainSection();
+  window.addEventListener("hashchange",retainSection);
+})();
+</script>
+</body>
+</html>

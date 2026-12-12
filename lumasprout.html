@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>星芽温室 · 支持与隐私说明</title>
+<script>
+(() => {
+  const titles = {"zh-Hans": "星芽温室 · 支持与隐私说明", "ja": "星芽の温室 · サポートとプライバシー", "en": "LumaSprout · Support and privacy"};
+  const aliases = new Map([["zh","zh-Hans"],["ja","ja"],["en","en"]]);
+  const match = value => aliases.get((value || "").toLowerCase().split(/[-_]/)[0]);
+  const preference = match(new URLSearchParams(location.search).get("lang"));
+  const browsers = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const language = preference || browsers.map(match).find(Boolean) || "en";
+  document.documentElement.lang = language;
+  document.documentElement.dataset.localized = "true";
+  document.title = titles[language];
+})();
+</script>
+<style>
+:root{--paper:#f7f8f2;--ink:#143c3c;--link:#08664e;--a:#082134;--b:#11504b;--gold:#ffe2a1;font:100%/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+main,.wrap,footer{max-width:49rem;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,2.75rem)}
+header{color:white;background:radial-gradient(ellipse at 88% 15%,#ffffff16,transparent 55%),linear-gradient(127deg,var(--a),var(--b));padding-block:1.3rem 2rem}
+.top,.brand,nav,.languages{display:flex;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.brand{font-size:.82rem;letter-spacing:.13em;font-weight:700;gap:.8rem;color:var(--gold)}
+svg{width:2.6rem;height:2.6rem}
+.languages{gap:.1rem;font-size:.9rem}
+.languages a{padding:.45rem .7rem;text-decoration:none;border-radius:.5rem;color:white}
+.languages a:hover,.languages a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
+.languages a[aria-current]{background:var(--gold);color:var(--ink);font-weight:700}
+nav{gap:.65rem 1.25rem}
+a{text-underline-offset:.24em;text-decoration-thickness:1px;color:var(--link)}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:.22rem}
+header a{color:var(--gold)}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1,h2{font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif}
+h1{font-size:clamp(2.2rem,7.5vw,3.4rem);margin:0}
+header p{font-size:1.07rem;margin:.5rem 0 1.45rem}
+section{padding-block:clamp(1.8rem,5vw,3rem)}
+section+section,footer{border-top:1px solid #163f492b}
+h2{margin:0;font-size:1.8rem}
+h3{margin:1.8rem 0 .5rem;font-size:1.14rem}
+p{margin:.5rem 0 0}
+p+p{margin-top:1.05rem}
+small{display:block;color:#45626a;margin:.5rem 0 1.2rem}
+footer{padding-block:1.35rem 2rem;font-size:.95rem}
+html[data-localized][lang="zh-Hans"] .translation:not([lang="zh-Hans"]),
+html[data-localized][lang="ja"] .translation:not([lang="ja"]),
+html[data-localized][lang="en"] .translation:not([lang="en"]){display:none}
+html:not([data-localized]) .translation+.translation{margin-top:2rem}
+html:not([data-localized]) .languages{display:none}
+@media print{header,header a,.brand{background:white;color:var(--ink)}.languages,nav{display:none}section{padding-block:1rem}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5a18 18 0 1 0 19 24A17 17 0 0 1 32 5Z"/><path d="M32 59V38M32 53Q16 54 11 39Q27 37 32 53ZM32 48Q38 33 53 36Q49 49 32 48Z"/><path d="M46 7v12m-6-6h12"/></svg>LUMASPROUT · iPhone</div>
+<div class="languages" role="group" aria-label="语言 · 言語 · Language">
+<a href="?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
+<a href="?lang=en" lang="en" hreflang="en">English</a>
+</div>
+</div>
+<div class="translation" lang="zh-Hans"><h1>星芽温室</h1><p>转动一朵花苞，让整座温室亮起来。</p><nav><a href="#support">游戏支持</a><a href="#privacy">隐私政策</a><a href="mailto:jiejuefuyou@gmail.com">联系开发者</a></nav></div>
+<div class="translation" lang="ja"><h1>星芽の温室</h1><p>ひとつ回せば、月の光が花から花へ。</p><nav><a href="#support">ゲームサポート</a><a href="#privacy">プライバシーポリシー</a><a href="mailto:jiejuefuyou@gmail.com">お問い合わせ</a></nav></div>
+<div class="translation" lang="en"><h1>LumaSprout</h1><p>Turn a bud and watch moonlight travel from flower to flower.</p><nav><a href="#support">Game support</a><a href="#privacy">Privacy policy</a><a href="mailto:jiejuefuyou@gmail.com">Contact the developer</a></nav></div>
+</div></header>
+<main>
+<section id="support">
+<div class="translation" lang="zh-Hans"><h2>游戏支持</h2>
+<h3>花都亮了，为什么还没过关？</h3>
+<p>轻点管道或花苞，顺时针旋转 90°。月亮固定不动。月光必须照亮每一格，所有管口也都要对齐。沿着边缘找找橙色的断口，再检查没有接上的分支。第一关试着点一下正中间的格子。</p>
+<h3>如何收藏花卉和更换月光颜色？</h3>
+<p>每完成一章，就能在「我的花房」收藏一盆星花。收集 15 颗星解锁薄荷绿。超过三星目标步数也可以通关，随时可以回来挑战更少的步数。</p>
+<h3>提示用完了怎么办？</h3>
+<p>全部关卡都能免费完成，撤销和重来也免费。主线每 5 关首次通关送 1 次提示（第 5、10、15 关等），「每日花语」每天首次通关送 2 次。跨天再打开游戏还会补充 1 次。也可自愿看完一条激励广告，达到奖励条件并关闭广告后获得 3 次提示。没有广告或没有网络时仍能解谜。</p>
+<h3>如何恢复月辉通行证？</h3>
+<p>月辉通行证是一次性非消耗型购买，永久解锁无限提示和樱花粉月光。使用原购买所用的 Apple 账户联网，打开「我的花房」，选择「恢复购买」。确认权益后游戏会停止加载新广告。此操作不会同步其他设备的关卡进度。已退款或撤销的购买不能恢复。可通过 <a href="https://reportaproblem.apple.com/">Apple 处理购买问题</a>。</p>
+<h3>遇到其他问题</h3>
+<p>请发邮件至 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，注明设备型号、iOS 版本、关卡和问题出现前的操作。请勿发送密码、验证码或付款资料。</p></div>
+<div class="translation" lang="ja"><h2>ゲームサポート</h2>
+<h3>花が咲いたのにクリアできないのはなぜ？</h3>
+<p>管やつぼみをタップすると、時計回りに90度回転します。月は動きません。すべてのマスに光を届け、管の端をすべてつないでください。盤面の端や分岐にオレンジ色の点が残っていないか見てみましょう。最初のステージでは中央のマスを1回タップしてみてください。</p>
+<h3>花を集めたり、光の色を変えたりするには？</h3>
+<p>章をクリアするたびに「花のコレクション」に星の花が1つ加わります。星を15個集めるとミント色の光を選べます。目標手数を超えてもクリアできます。あとから星3つを目指してみましょう。</p>
+<h3>ヒントがなくても遊べますか？</h3>
+<p>すべてのステージを無料で遊べます。手を戻したり、最初からやり直したりするのも無料です。ステージ5、10、15と、5ステージごとに初クリアでヒントを1回、「今日の花」の初クリアで毎日2回獲得できます。日付が変わって最初に開いたときにも1回分が補充されます。希望する場合は、リワード広告を最後まで見て条件を満たし、広告を閉じるとヒントが3回分増えます。広告や通信が利用できなくてもプレイできます。</p>
+<h3>月光パスを復元するには？</h3>
+<p>月光パスは一度だけ購入する買い切り商品です。購入時と同じApple Accountでサインインし、インターネットに接続して「花のコレクション」から「購入を復元」を選択してください。無制限のヒントと桜色の光が使えるようになり、新たな広告の読み込みが止まります。ほかの端末の進行状況は復元されません。返金済みまたは取り消された購入は復元できません。お支払いについては<a href="https://reportaproblem.apple.com/">Appleの窓口</a>をご利用ください。</p>
+<h3>その他のお問い合わせ</h3>
+<p>端末の機種、iOSのバージョン、ステージ番号、問題が起こる直前の操作を添えて、<a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> にご連絡ください。パスワード、認証コード、お支払い情報は送らないでください。</p></div>
+<div class="translation" lang="en"><h2>Game support</h2>
+<h3>All the flowers are lit. Why haven’t I finished?</h3>
+<p>Tap a pipe or bud to turn it 90° clockwise. The moon stays fixed. Light has to reach every tile, and all pipe ends must connect. Look for orange dots along the edges and at branches. On the first level, try tapping the center tile once.</p>
+<h3>How do I collect flowers and change the light?</h3>
+<p>Finish a chapter to add a flower to My greenhouse. Collect 15 stars to unlock Mint light. Going over the three-star target still lets you finish. You can always return to try for fewer turns.</p>
+<h3>Can I keep playing without hints?</h3>
+<p>Every level is free to play. Undo and restart are free too. Earn one hint on your first clear of levels 5, 10, 15 and so on, plus two the first time you finish each day’s Daily bloom. You also get one when you return on a new day. If you choose to watch a rewarded ad, finish it and close it to receive three hints once the reward is confirmed. You can still play offline or when ads are unavailable.</p>
+<h3>How do I restore the Moonlight Pass?</h3>
+<p>The Moonlight Pass is a one-time purchase. Sign in with the Apple Account you used to buy it. Connect to the internet, open My greenhouse and choose Restore purchases. This restores unlimited hints and Sakura light and stops new ad requests. It won’t bring back progress from another device. Refunded or revoked purchases can’t be restored. For billing issues, <a href="https://reportaproblem.apple.com/">contact Apple</a>.</p>
+<h3>Need more help?</h3>
+<p>Email <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> with your device model, iOS version, level number and what you did just before the issue. Please leave out passwords, verification codes and payment details.</p></div>
+</section>
+<section id="privacy">
+<div class="translation" lang="zh-Hans"><h2>隐私政策</h2><small>更新于 2026 年 12 月 12 日</small>
+<p>本说明适用于《星芽温室》iPhone 版。无需注册游戏账户。我们不会要求你授予相机、麦克风、通讯录或精确定位权限。</p>
+<h3>本机数据</h3>
+<p>关卡成绩、主线进度、每日记录、提示次数、花卉收藏、月光颜色和设置保存在本机。游戏没有开发者运营的云端存档或玩家排行榜。删除 App 及其数据可清除本机记录，系统备份由你自行管理。</p>
+<h3>广告与选择</h3>
+<p>你可以不看广告。打开「我的花房」或提示补给窗口时，未买断的玩家可能会收到 Google 同意管理提示，随后应用在允许时准备激励广告。只有主动选择才能播放。应用请求非个性化广告并禁用广告 SDK 的发布商第一方 ID 和粗略位置自动采集。已确认拥有通行证后，不再加载新广告。</p>
+<p>为投放、统计、诊断和防范无效流量，Google Mobile Ads、User Messaging Platform 及适用广告合作方可能处理 IP 地址及由此推断的大致位置、设备标识符、广告展示与互动、性能、同意选择和崩溃信息。非个性化广告仍可能涉及上述处理。若适用，可在「设置 → 广告隐私选项」更改选择。了解 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用合作方应用的数据</a>及<a href="https://policies.google.com/privacy?hl=zh-CN">信息保存和管理方式</a>。</p>
+<h3>购买与支持</h3>
+<p>Apple 处理付款。游戏通过 StoreKit 核实交易和权益，无需取得你的支付卡信息。请参阅 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。若你主动联系支持，我们会使用你的邮箱和来信内容处理请求，仅在提供支持和满足适用义务所需的时间内保留。请通过上面的支持邮箱提出查询、更正、删除等请求。对于独立第三方处理的信息，也可通过其隐私政策中的渠道提出请求。</p></div>
+<div class="translation" lang="ja"><h2>プライバシーポリシー</h2><small>更新日 2026年12月12日</small>
+<p>この説明はiPhone版『星芽の温室』に適用されます。ゲームのアカウント登録は必要ありません。カメラ、マイク、連絡先、正確な位置情報へのアクセス許可は求めません。</p>
+<h3>端末に保存する情報</h3>
+<p>ステージの成績、進行状況、毎日のプレイ記録、ヒント数、花のコレクション、月の光の色、設定は端末内に保存されます。開発者が運営するクラウドセーブやランキングはありません。アプリとそのデータを削除すると端末内の記録を消去できます。システムのバックアップはご自身で管理してください。</p>
+<h3>広告とプライバシー設定</h3>
+<p>広告の視聴は任意です。パスをお持ちでない場合、「花のコレクション」やヒント補充の画面を開くと、Googleの同意確認画面が表示されることがあります。許可されている場合にリワード広告を準備し、ご自身で選択した場合のみ再生します。アプリはパーソナライズされていない広告をリクエストし、広告SDKのパブリッシャーのファーストパーティIDと、おおよその位置情報の自動収集を無効にします。パスの保有を確認した後は新たな広告を読み込みません。</p>
+<p>広告配信、効果測定、診断、不正なトラフィックの防止のため、Google Mobile Ads、User Messaging Platformおよび該当する広告パートナーは、IPアドレスとそこから推定される地域、端末識別子、広告の表示や操作、パフォーマンス、同意に関する選択、クラッシュ情報を処理することがあります。パーソナライズされていない広告でも同様です。対象となる場合は「設定」内の「広告のプライバシー設定」で選択を変更できます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるパートナーアプリの情報利用</a>と<a href="https://policies.google.com/privacy?hl=ja">データの保存と管理</a>をご覧ください。</p>
+<h3>購入とお問い合わせ</h3>
+<p>決済はAppleが行います。ゲームはStoreKitで取引と購入状況を確認し、カード情報を受け取りません。<a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>もご覧ください。お問い合わせの際は、ご返信と問題の解決にメールアドレスとご連絡内容を使用します。サポートと適用される義務の履行に必要な期間のみ保管します。情報の確認、訂正、削除などは上記の窓口にご連絡ください。独立した第三者が処理する情報については、各社のプライバシーポリシーに記載の窓口にもご相談いただけます。</p></div>
+<div class="translation" lang="en"><h2>Privacy policy</h2><small>Updated December 12, 2026</small>
+<p>This policy covers LumaSprout for iPhone. You don’t need a game account. The game doesn’t ask for access to your camera, microphone, contacts or precise location.</p>
+<h3>Data on your device</h3>
+<p>Your scores, progress, daily records, hint balance, flower collection, light color and settings stay on your device. The developer runs no cloud saves or player leaderboards. Delete the app and its data to clear local records. You manage system backups separately.</p>
+<h3>Ads and your choices</h3>
+<p>Watching ads is optional. If you don’t own the pass, opening My greenhouse or the hint refill screen may bring up Google’s consent form. The app then prepares a rewarded ad when permitted. It plays only if you choose to watch it. The app requests non-personalized ads and disables the ad SDK’s publisher first-party ID and automatic coarse location collection. Once the game confirms your pass, it stops loading new ads.</p>
+<p>Google Mobile Ads, User Messaging Platform and relevant ad partners may process your IP address and approximate location inferred from it, device identifiers, ad impressions and interactions, performance data, consent choices and crash reports. They use these to deliver and measure ads, diagnose issues and prevent invalid traffic. This may also apply to non-personalized ads. Where available, change your choices in Settings under Ad privacy choices. Read <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from partner apps</a> and <a href="https://policies.google.com/privacy?hl=en">how it retains and manages data</a>.</p>
+<h3>Purchases and support</h3>
+<p>Apple handles payments. The game uses StoreKit to verify transactions and entitlements without receiving your card details. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. If you contact us, we use your email address and message to respond. We keep them only as long as necessary to provide support and meet applicable obligations. To request access, correction or deletion, use the support email above. For information handled independently by third parties, you can also use the contact channels in their privacy policies.</p></div>
+</section>
+</main>
+<footer><a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a></footer>
+<script>
+(() => {
+  const links = document.querySelectorAll(".languages a");
+  for (const link of links) {
+    if (link.lang === document.documentElement.lang) link.setAttribute("aria-current","page");
+  }
+  function retainSection() {
+    const hash = ["#support","#privacy"].includes(location.hash) ? location.hash : "";
+    for (const link of links) link.href = "?lang=" + link.lang + hash;
+  }
+  retainSection();
+  window.addEventListener("hashchange",retainSection);
+})();
+</script>
+</body>
+</html>
