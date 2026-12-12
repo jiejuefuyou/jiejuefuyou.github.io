@@ -56,6 +56,20 @@ window.studioUpdates = {
       "ja": "調理が終わる直前の0.25秒間に配膳をタップすると、完成と同時にお弁当を渡せます。"
     }
   },
+  "aftertide": {
+    "web": {
+      "en": "In Chapter 1, make 15 merges and fill six orders to repair three parts of the aquarium. Choose who gets the first cup of water.",
+      "zh-Hans": "第一章开放。合成 15 次，完成六单，修好水族馆的三处设施。两个人在等水，第一杯给谁由你决定。",
+      "zh-Hant": "第一章開放。合成 15 次，完成六張訂單，修好水族館的三處設施。兩個人在等水，第一杯給誰由你決定。",
+      "ja": "第1章を公開。15回の合成で6件の依頼をこなし、水族館の設備を3か所直そう。最初の一杯をどちらに渡すかは、あなた次第。"
+    },
+    "mobile": {
+      "en": "Play offline in English, Japanese or Simplified Chinese. Progress stays on your device. No ads or purchases.",
+      "zh-Hans": "离线游玩，进度保存在本机。支持简体中文、日语和英语，无广告、无内购。",
+      "zh-Hant": "可離線遊玩，進度儲存在裝置上。支援簡體中文、日文和英文，無廣告、無內購。",
+      "ja": "日本語、英語、簡体字中国語でオフラインで遊べます。進行状況は端末に保存。広告やアプリ内課金はありません。"
+    }
+  },
   "autochoice": {
     "ios": {
       "en": "The daily wheel rotates through five-minute activities and quick drawing prompts.",

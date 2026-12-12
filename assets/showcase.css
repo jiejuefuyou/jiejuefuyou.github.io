@@ -109,6 +109,7 @@ select { position: absolute; inset: 0; opacity: 0; width: 100%; font-size: 16px 
 .scene img { object-position: 50% 46% }
 [data-game="LumaSprout"] { --accent: #0b2634; --focal: 46% }
 [data-game="MidnightBento"] { --accent: #251335; --focal: 49% }
+[data-game="Aftertide"] { --accent: #062f52; --focal: 48% }
 [data-game="JetfinRush"] { --accent: #02327d; --focal: 56% }
 .hero:not([data-game="Tidepost"]) .scene { background: var(--accent) }
 .hero:not([data-game="Tidepost"]) .scene img { width: 71%; left: auto; object-position: 50% var(--focal) }
@@ -127,6 +128,8 @@ h1 {
 }
 .hero[data-game="LumaSprout"] h1, .hero[data-game="JetfinRush"] h1 { font-size: clamp(3.5rem,6.3vw,6rem) }
 .hero[data-game="MidnightBento"] h1 { font-size: clamp(3rem,5.4vw,5.3rem) }
+:lang(en) .hero[data-game="Aftertide"] h1 { max-width: 5.6em; font-size: clamp(3rem,5.4vw,5.3rem); line-height: .98 }
+:lang(ja) .hero[data-game="Aftertide"] h1 { font-size: clamp(2rem,4.2vw,4rem) }
 .intro { font-size: clamp(1.06rem,1.4vw,1.27rem); max-width: min(41%,22.5em); font-weight: 500; line-height: 1.5; text-wrap: balance; text-shadow: 0 1px 5px #09325488 }
 :lang(zh) h1, :lang(ja) h1 { font-weight: 900; font-size: clamp(3.6rem,6vw,5.6rem); margin-block: 22px; letter-spacing: .01em }
 :lang(ja) .hero[data-game="MidnightBento"] h1 { font-size: clamp(2.4rem,4.15vw,4rem) }
@@ -159,7 +162,7 @@ h1 {
 .surprise, .all-apps, .menu-link, .policy, .links, .guide h3 { color: var(--blue) }
 .surprise, .all-apps { min-height: 42px; border-radius: 42px; font-size: .98rem }
 .surprise .icon { width: 22px; height: 22px }
-.game-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(16px,1.65vw,26px) }
+.game-list { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(16px,1.65vw,26px) }
 .game { position: relative; display: grid; grid-template-columns: minmax(0,1fr); align-content: start }
 .game > a, .game .info { grid-area: 1 / 1 / 2 / 2 }
 .game a { display: block; border-radius: 23px }
@@ -168,6 +171,9 @@ h1 {
 .cover .round { position: absolute; bottom: 14px; right: 14px; box-shadow: 0 2px 14px #081e4f38; transition: background-color .2s }
 .cover .icon { margin-left: 2px; width: 19px }
 .game h3 { margin: 16px 34px 5px 2px }
+@media (min-width: 881px) {
+  .game[data-game="Aftertide"] h3 { font-size: clamp(1.1rem,1.51vw,1.34rem) }
+}
 .game p { margin-left: 2px; font-size: .95rem; font-weight: 500; color: var(--slate) }
 .separator { margin: 0 .48em; font-weight: bold }
 .info { position: absolute; right: 0; bottom: 21px; display: grid; place-items: center; width: 40px; height: 40px; color: var(--slate); border-radius: 100% }
@@ -255,6 +261,14 @@ details div { position: absolute; bottom: 100%; right: 0; display: grid; padding
   .app { --size: 64px; --offset: 79px }
   .app h3 { font-size: 1.25rem }
 }
+@media (min-width: 881px) and (max-width: 1300px) {
+  .game h3 { font-size: clamp(1.06rem,1.82vw,1.35rem); margin-right: 0 }
+  .game[data-game="Aftertide"] h3 { font-size: clamp(1rem,1.72vw,1.32rem) }
+  :lang(ja) .game p { font-size: clamp(.8rem,1.45vw,.95rem) }
+}
+@media (min-width: 881px) and (max-width: 1300px), (max-width: 620px) {
+  .info { right: 4px; top: 4px; color: white; width: 36px; height: 36px; background: #0b203780 }
+}
 @media (max-width: 880px) {
   .top nav { gap: 19px }
   .tools { gap: 15px }
@@ -268,6 +282,8 @@ details div { position: absolute; bottom: 100%; right: 0; display: grid; padding
   .how { gap: 6px; font-size: .94rem }
   .slider { bottom: 18px; right: 20px }
   .game-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 20px }
+  .game[data-game="Aftertide"] { grid-column: 1 / -1 }
+  .game[data-game="Aftertide"] .cover { aspect-ratio: 2.1 }
   .game h3 { font-size: 1.4rem }
   .app-list { grid-template-columns: 1fr }
   .app p { max-width: 58ch }
@@ -309,9 +325,15 @@ details div { position: absolute; bottom: 100%; right: 0; display: grid; padding
   .hero[data-game="MidnightBento"] .scene img { object-position: 50% 37% }
   .hero[data-game="LumaSprout"] .scene img { object-position: 50% 30% }
   .hero[data-game="JetfinRush"] .scene img { object-position: 50% 30% }
+  .hero[data-game="Aftertide"] .scene img { object-position: 50% 72% }
+  .hero[data-game="Aftertide"] .scene::after {
+    background: linear-gradient(0deg,var(--accent) 21%,rgba(4,29,67,.88) 42%,rgba(4,29,67,.62) 55%,transparent 69%);
+  }
   .hero .kicker { font-size: .68rem; gap: 7px; letter-spacing: .12em }
   .kicker .icon { width: 16px; height: 16px }
   .hero h1, .hero[data-game] h1, :lang(ja) .hero[data-game] h1 { font-size: clamp(2.4rem,10vw,3rem); margin: 5px 0 9px }
+  :lang(en) .hero[data-game="Aftertide"] h1 { max-width: none; font-size: clamp(1.7rem,8vw,3rem); line-height: 1.1 }
+  :lang(ja) .hero[data-game="Aftertide"] h1 { font-size: clamp(1.8rem,8.5vw,3rem) }
   .hero[data-game="Tidepost"] h1 { font-size: clamp(2.65rem,11.4vw,3.6rem) }
   .hero .intro { font-size: 1rem; line-height: 1.38; max-width: 26em }
   .hero-actions { gap: 20px; margin-top: 18px }
@@ -333,7 +355,6 @@ details div { position: absolute; bottom: 100%; right: 0; display: grid; padding
   .separator { margin: 0 .32em }
   .cover .round { width: 32px; height: 32px; right: 8px; bottom: 8px }
   .cover .icon { width: 15px; margin-left: 1px }
-  .info { right: 4px; top: 4px; color: white; width: 36px; height: 36px; background: #0b203780 }
   .menu-note { font-size: .89rem; margin-top: 21px }
   .menu-link { margin: 4px 0 0; display: flex; width: fit-content }
   .app { --size: 54px; --offset: 66px; padding-block: 18px }
