@@ -11,23 +11,27 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const strings = {
     en: {
+      updates: "What’s new", browserBuild: "Free on the web", mobile: "iPhone & Android · In testing",
+      ios: "iPhone · In development", android: "Android · Test build",
       code: "EN", language: "Language", prev: "Previous game", next: "Next game", close: "Close", music: "Music",
       cards: {
         Tidepost: ["Tidepost", "90 levels",
-          $(".intro").textContent,
+          "Sail from island to island, collect every letter and find the lighthouse in 90 seaside puzzles.",
           "Swipe to sail. Your boat stops at a reef, a golden buoy or the edge of the map. Collect every letter and come to a stop at the lighthouse."],
         LumaSprout: ["LumaSprout", "90 levels",
           "Turn the pipes to bring moonlight to six star flowers in a magical greenhouse.",
           "Tap a pipe or bud to rotate it a quarter turn. Reach every tile with moonlight and connect every open end. Orange dots show where to look next."],
         JetfinRush: ["Jetfin Rush", "60 races",
-          "Ride the waves through six cups. Dodge barriers and chain rings for a perfect run.",
-          "Tap left or right or swipe sideways to change lanes. Dodge red barriers and ride through blue rings for a boost. Collect every ring and finish the race for three stars."],
+          $(".intro").textContent,
+          "Tap left or right or swipe to change lanes. Line up with the ring and tap Jump when the ramp lights up. A perfect jump gives you a boost to pass your computer rival. Hit every ring without a crash for three stars."],
         MidnightBento: ["Midnight Bento", "60 nights",
           "Join a ginger cat on the night shift. Pack a perfect bento for each hungry guest.",
           "Pick a guest and tap the foods on their ticket. While a hot dish cooks, start the other order. Serve both boxes before your guests lose patience for a perfect score."]
       }
     },
     "zh-Hans": {
+      updates: "本期更新", browserBuild: "免费网页版", mobile: "iPhone 和 Android 测试版",
+      ios: "iPhone 开发版", android: "Android 测试版",
       code: "简中", language: "语言", title: "AutoApp — 免费网页小游戏与 iPhone 应用",
       prev: "上一款游戏", next: "下一款游戏", close: "关闭", music: "音乐", skip: "跳到游戏",
       games: "游戏", apps: "应用", support: "支持", featured: "精选游戏", play: "开始游戏", how: "玩法介绍",
@@ -46,11 +50,13 @@
       cards: {
         Tidepost: ["潮汐邮局", "90 关", "和狐狸船长一起挑战 90 关。划船穿过群岛，收齐所有信件，再到灯塔靠岸。", "向上下左右滑动，小船会在礁石前、金色浮标上或海图边缘停下。收齐所有信件，最后让小船停在灯塔上。"],
         LumaSprout: ["星芽温室", "90 关", "旋转星光管道，把月光引入温室，唤醒六种沉睡的星花。", "轻点管道或花苞，让它顺时针旋转 90 度。把月光引到每一个格子，接好所有管口。橙色圆点会标出没接好的地方。"],
-        JetfinRush: ["疾浪飞驰", "60 场", "驾驶水上摩托冲过浪尖，避开障碍、连续穿环，挑战六大杯赛。", "轻点左右两侧或横向滑动换道。躲开红色障碍，穿过青色光环加速。收齐所有光环并抵达终点，就能拿到三星。"],
+        JetfinRush: ["疾浪飞驰", "60 场", "与电脑对手同场竞速，免费挑战 60 场。跳台亮起时按「起跳」，争夺空中奖励！", "轻点左右两侧或横滑换道。对准光环，跳台亮起时按「起跳」拿空中奖励。完美起跳还能加速，趁机超越电脑对手。避开红色障碍、穿过全部光环，零碰撞冲线就能拿到三星。"],
         MidnightBento: ["深夜小食堂", "60 晚", "和橘猫一起经营深夜食堂，给每位晚归的客人装一份暖心便当。", "选一位客人，按订单点选食物。热菜会自动烹调，等待时可以先装另一份便当。在客人失去耐心前准确上菜，就能拿到满分。"]
       }
     },
     "zh-Hant": {
+      updates: "本期更新", browserBuild: "免費網頁版", mobile: "iPhone 和 Android 測試版",
+      ios: "iPhone 開發版", android: "Android 測試版",
       code: "繁中", language: "語言", title: "AutoApp — 免費網頁小遊戲與 iPhone App",
       prev: "上一款遊戲", next: "下一款遊戲", close: "關閉", music: "音樂", skip: "跳到遊戲",
       games: "遊戲", apps: "App", support: "支援", featured: "精選遊戲", play: "開始遊戲", how: "玩法介紹",
@@ -69,11 +75,13 @@
       cards: {
         Tidepost: ["潮汐郵局", "90 關", "和狐狸船長一起挑戰 90 關。划船穿過群島，收齊所有信件，再到燈塔靠岸。", "上下左右滑動，小船會在礁石前、金色浮標上或海圖邊緣停下。收齊所有信件，最後讓小船停在燈塔上。"],
         LumaSprout: ["星芽溫室", "90 關", "轉動星光管道，把月光引入溫室，喚醒六種沉睡的星花。", "輕點管道或花苞，讓它順時針旋轉 90 度。把月光引到每個格子，接好所有管口。橘色圓點會標出沒接好的地方。"],
-        JetfinRush: ["疾浪飛馳", "60 場", "駕駛水上摩托車衝過浪尖，避開障礙、連續穿環，挑戰六大盃賽。", "輕點左右兩側或橫向滑動換道。躲開紅色障礙，穿過青色光環加速。收齊所有光環並抵達終點，就能拿到三星。"],
+        JetfinRush: ["疾浪飛馳", "60 場", "與電腦對手同場競速，免費挑戰 60 場。跳台亮起時按「起跳」，爭奪空中獎勵！", "輕點左右兩側或橫滑換道。對準光環，跳台亮起時按「起跳」拿空中獎勵。完美起跳還能加速，趁機超越電腦對手。避開紅色障礙、穿過全部光環，零碰撞衝線就能拿到三星。"],
         MidnightBento: ["深夜小食堂", "60 晚", "和橘貓一起經營深夜食堂，為每位晚歸的客人裝一份暖心便當。", "選一位客人，依訂單點選食物。熱菜會自動烹調，等待時可以先裝另一份便當。在客人失去耐心前正確上菜，就能拿到滿分。"]
       }
     },
     ja: {
+      updates: "新着情報", browserBuild: "無料ブラウザ版", mobile: "iPhone・Android テスト版",
+      ios: "iPhone 開発版", android: "Android テスト版",
       code: "日本語", language: "言語", title: "AutoApp — 無料ブラウザゲームと iPhone アプリ",
       prev: "前のゲーム", next: "次のゲーム", close: "閉じる", music: "音楽", skip: "ゲームへ移動",
       games: "ゲーム", apps: "アプリ", support: "サポート", featured: "おすすめのゲーム", play: "今すぐ遊ぶ", how: "遊び方",
@@ -92,7 +100,7 @@
       cards: {
         Tidepost: ["潮風郵便局", "全90ステージ", "小さな船で島をめぐり、手紙を集めて灯台へ。キツネと一緒に90の海のパズルを解こう。", "上下左右にスワイプで出航。船は岩礁の手前、金色のブイ、海図の端で止まります。手紙をすべて集めて、灯台のマスで止まればクリアです。"],
         LumaSprout: ["星芽の温室", "全90ステージ", "パイプを回して温室に月の光を届け、6種類の星の花を咲かせよう。", "パイプやつぼみをタップすると時計回りに90度回転します。すべてのマスに光を届けて、管の先を残さずつなぎましょう。オレンジの点が目印です。"],
-        JetfinRush: ["Jetfin Rush", "全60レース", "水上バイクで波を越え、リングをくぐりながら6つのカップに挑戦しよう。", "左右をタップするか横にスワイプしてレーンを変更。赤い障害物を避け、水色のリングで加速しましょう。リングをすべて集めてゴールすると星3つです。"],
+        JetfinRush: ["Jetfin Rush", "全60レース", "CPUと競う全60レースが無料。ジャンプ台が光ったら「ジャンプ」で空中ボーナスを狙おう！", "左右をタップするか横にスワイプしてレーンを変更。リングに狙いを定め、ジャンプ台が光ったら「ジャンプ」で空中ボーナスを獲得。タイミングぴったりの加速でCPUを抜こう。障害物にぶつからず、全リングをくぐってゴールすると星3つです。"],
         MidnightBento: ["夜ふけのお弁当屋", "全60夜", "茶トラと営む夜のお弁当屋さん。お腹をすかせたお客さんに、できたてのお弁当を届けよう。", "お客さんを選び、注文票の料理をタップ。温かい料理ができるまでに、もう一つのお弁当を詰めましょう。お客さんを待たせすぎず、間違えずに渡せば満点です。"]
       }
     }
@@ -107,8 +115,7 @@
     : browser.startsWith("ja") ? "ja" : "en";
   const requested = new URLSearchParams(location.search).get("lang");
   let locale = Object.hasOwn(strings, requested) ? requested : detected;
-  let current = 0;
-  const wide = $(".scene img").getAttribute("src");
+  let current = cards.findIndex(card => card.dataset.game === hero.dataset.game);
 
   function feature(index, animate = true) {
     current = (index + cards.length) % cards.length;
@@ -118,7 +125,7 @@
     const art = card.querySelector("img").getAttribute("src");
     hero.dataset.game = id;
     $(".scene source").srcset = art;
-    $(".scene img").src = id === "Tidepost" ? wide : art;
+    $(".scene img").src = card.dataset.wide || art;
     $("h1").textContent = name;
     $(".intro").textContent = intro;
     $(".hero .play").href = card.querySelector("a").href;
@@ -126,6 +133,44 @@
     if (animate && !reduced.matches) {
       hero.querySelector("[aria-live]").animate([{opacity: .45, transform: "translateY(6px)"}, {opacity: 1, transform: "none"}], 240);
     }
+  }
+
+  // Keep the store links and the development notes separate. Each panel
+  // stays open when switching languages, including on a narrow screen.
+  const updates = [];
+  for (const card of all(".game, .app")) {
+    const id = card.dataset.app || card.dataset.game.toLowerCase();
+    const notes = window.studioUpdates?.[id];
+    if (!notes) continue;
+    const button = document.createElement("button");
+    button.className = "updates";
+    button.type = "button";
+    const panel = document.createElement("dl");
+    panel.className = "update-notes";
+    panel.id = "update-" + id;
+    panel.hidden = true;
+    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-expanded", "false");
+    button.onclick = () => {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", !panel.hidden);
+    };
+    const links = card.querySelector(".links");
+    if (links) links.prepend(button);
+    else card.append(button);
+    card.append(panel);
+    updates.push(text => {
+      button.textContent = text.updates;
+      button.setAttribute("aria-label", text.updates + " · " + card.querySelector("h3").textContent);
+      panel.replaceChildren();
+      for (const [platform, translations] of Object.entries(notes)) {
+        const label = document.createElement("dt");
+        const description = document.createElement("dd");
+        label.textContent = text[platform === "web" ? "browserBuild" : platform];
+        description.textContent = translations[locale];
+        panel.append(label, description);
+      }
+    });
   }
 
   function translate() {
@@ -142,9 +187,10 @@
       const [name, count] = text.cards[card.dataset.game];
       card.querySelector("h3").textContent = name;
       card.querySelector(".count").textContent = count;
-      card.querySelector("button").setAttribute("aria-label", text.how + " · " + name);
+      card.querySelector(".info").setAttribute("aria-label", text.how + " · " + name);
       dots[i].setAttribute("aria-label", name);
     });
+    updates.forEach(update => update(text));
     $(".menu-link").hash = locale;
     all(".brand").forEach(a => { a.search = "?lang=" + locale; });
     $(".help-link").search = "?lang=" + locale;
@@ -172,7 +218,7 @@
         event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   };
   $(".how").onclick = () => showGuide(cards[current]);
-  cards.forEach(card => { card.querySelector("button").onclick = () => showGuide(card); });
+  cards.forEach(card => { card.querySelector(".info").onclick = () => showGuide(card); });
   let lastPick = -1;
   $(".surprise").onclick = () => {
     const choices = cards.filter((_, i) => i !== lastPick);

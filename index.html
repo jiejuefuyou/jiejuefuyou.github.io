@@ -17,6 +17,7 @@
   <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/showcase.css">
   <script defer src="assets/music.js"></script>
+  <script defer src="assets/updates.js"></script>
   <script defer src="assets/showcase.js"></script>
 </head>
 <body>
@@ -53,26 +54,26 @@
   </div>
 </header>
 <main class="wrap">
-  <section class="hero" data-game="Tidepost" aria-label="Featured game">
+  <section class="hero" data-game="JetfinRush" aria-label="Featured game">
     <div class="scene">
       <picture>
-        <source media="(max-width: 620px)" srcset="assets/games/tidepost.webp">
-        <img fetchpriority="high" src="assets/games/tidepost-wide.webp" alt="" width="1672" height="941">
+        <source media="(max-width: 620px)" srcset="assets/games/jetfinrush.webp">
+        <img fetchpriority="high" src="assets/games/jetfinrush.webp" alt="" width="1054" height="1493">
       </picture>
     </div>
     <div class="hero-copy">
       <div class="kicker"><svg class="icon " aria-hidden="true"><use href="#star"/></svg><span data-t="featured">Featured game</span></div>
       <div aria-live="polite" aria-atomic="true">
-        <h1>Tidepost</h1>
-        <p class="intro">Sail from island to island, collect every letter and find the lighthouse in 90 seaside puzzles.</p>
+        <h1>Jetfin Rush</h1>
+        <p class="intro">Take on a computer rival in 60 free races. When the ramp lights up, tap Jump for a midair bonus.</p>
       </div>
       <div class="hero-actions">
-        <a class="play" href="play/Tidepost.html"><svg class="icon " aria-hidden="true"><use href="#play"/></svg><span data-t="play">Play now</span></a>
+        <a class="play" href="play/JetfinRush.html"><svg class="icon " aria-hidden="true"><use href="#play"/></svg><span data-t="play">Play now</span></a>
         <button class="how" type="button" aria-haspopup="dialog"><svg class="icon " aria-hidden="true"><use href="#help"/></svg><span data-t="how">How to play</span></button>
       </div>
     </div>
     <div class="slider">
-      <div class="dots"><button type="button" aria-label="Tidepost" aria-pressed="true"></button><button type="button" aria-label="LumaSprout" aria-pressed="false"></button><button type="button" aria-label="Jetfin Rush" aria-pressed="false"></button><button type="button" aria-label="Midnight Bento" aria-pressed="false"></button></div>
+      <div class="dots"><button type="button" aria-label="Tidepost" aria-pressed="false"></button><button type="button" aria-label="LumaSprout" aria-pressed="false"></button><button type="button" aria-label="Jetfin Rush" aria-pressed="true"></button><button type="button" aria-label="Midnight Bento" aria-pressed="false"></button></div>
       <div class="arrows">
         <button class="round prev" aria-label="Previous game" type="button"><svg class="icon " aria-hidden="true"><use href="#next"/></svg></button>
         <button class="round next" aria-label="Next game" type="button"><svg class="icon " aria-hidden="true"><use href="#next"/></svg></button>
@@ -86,7 +87,7 @@
       <button class="surprise" type="button" aria-haspopup="dialog"><svg class="icon " aria-hidden="true"><use href="#dice"/></svg><span data-t="surprise">Surprise me</span></button>
     </div>
     <div class="game-list">
-      <article class="game" data-game="Tidepost">
+      <article class="game" data-game="Tidepost" data-wide="assets/games/tidepost-wide.webp">
         <a href="play/Tidepost.html">
           <div class="cover"><img src="assets/games/tidepost.webp" width="910" height="1729" alt="" decoding="async"><span class="round"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span></div>
           <h3>Tidepost</h3>
@@ -128,7 +129,7 @@
       <a href="https://apps.apple.com/developer/id1896030287" class="all-apps">App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></a>
     </div>
     <div class="app-list">
-      <article class="app">
+      <article class="app" data-app="autochoice">
         <a class="store" href="https://apps.apple.com/app/id6765667062">
           <img src="assets/icons/6765667062.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>AutoChoice</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -136,7 +137,7 @@
         <p data-t="autochoice">Build a wheel for dinner or weekend plans. Spin it and revisit past picks.</p>
         <div class="links"><a href="support-autochoice.html" data-t="support">Support</a><a href="privacy/hello.html" data-t="privacy">Privacy</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="daysuntil">
         <a class="store" href="https://apps.apple.com/app/id6765669356">
           <img src="assets/icons/6765669356.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>NewDaysUntil</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -144,7 +145,7 @@
         <p data-t="daysuntil">Count down to a birthday or count up from a milestone, right on your Home Screen.</p>
         <div class="links"><a href="support-daysuntil.html" data-t="support">Support</a><a href="privacy/days-until.html" data-t="privacy">Privacy</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="focusflow">
         <a class="store" href="https://apps.apple.com/app/id6770252811">
           <img src="assets/icons/6770252811.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>FocusFlow Lite</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -152,7 +153,7 @@
         <p data-t="focusflow">Time your work by project. Reopen the app to pick up a running or paused timer.</p>
         <div class="links"><a href="support-focusflow.html" data-t="support">Support</a><a href="privacy/focusflow.html" data-t="privacy">Privacy</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="habithash">
         <a class="store" href="https://apps.apple.com/app/id6770249417">
           <img src="assets/icons/6770249417.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>HabitHash</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -160,7 +161,7 @@
         <p data-t="habithash">Mark each day you show up, watch your habit grid grow and share a progress card.</p>
         <div class="links"><a href="support-habithash.html" data-t="support">Support</a><a href="privacy/habithash.html" data-t="privacy">Privacy</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="promptvault">
         <a class="store" href="https://apps.apple.com/app/id6765668776">
           <img src="assets/icons/6765668776.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>PromptVaultPro</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -168,7 +169,7 @@
         <p data-t="promptvault">Save AI prompts, filter them by tag and reuse your favorites as templates.</p>
         <div class="links"><a href="support-promptvault.html" data-t="support">Support</a><a href="privacy/prompt-vault.html" data-t="privacy">Privacy</a><a href="prompts.html" data-t="web">Web edition</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="waternow">
         <a class="store" href="https://apps.apple.com/app/id6770249191">
           <img src="assets/icons/6770249191.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>WaterNow</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -176,7 +177,7 @@
         <p data-t="waternow">Log a drink with a tap, set reminders and see how close you are to your daily goal.</p>
         <div class="links"><a href="support-waternow.html" data-t="support">Support</a><a href="privacy/waternow.html" data-t="privacy">Privacy</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="altitudenow">
         <a class="store" href="https://apps.apple.com/app/id6765668577">
           <img src="assets/icons/6765668577.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>AltitudeNowPro</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
@@ -184,7 +185,7 @@
         <p data-t="altitudenow">Track climbs and air pressure with the built-in barometer on supported iPhones.</p>
         <div class="links"><a href="support-altitudenow.html" data-t="support">Support</a><a href="privacy/altitude-now.html" data-t="privacy">Privacy</a></div>
       </article>
-      <article class="app">
+      <article class="app" data-app="tipjarnow">
         <a class="store" href="https://apps.apple.com/app/id6770249058">
           <img src="assets/icons/6770249058.jpg" alt="" width="76" height="76" loading="lazy">
           <h3>Thankslate</h3><span>App Store <svg class="icon " aria-hidden="true"><use href="#out"/></svg></span>
