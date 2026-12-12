@@ -8,9 +8,19 @@
 <title>潮汐邮局 · 支持与隐私说明</title>
 <script>
 (() => {
-  const titles = {"zh-Hans": "潮汐邮局 · 支持与隐私说明", "ja": "潮風郵便局 · サポートとプライバシー", "en": "Tidepost · Support and privacy"};
-  const aliases = new Map([["zh","zh-Hans"],["ja","ja"],["en","en"]]);
-  const match = value => aliases.get((value || "").toLowerCase().split(/[-_]/)[0]);
+  const titles = {"zh-Hans": "潮汐邮局 · 支持与隐私说明", "ja": "潮風郵便局 · サポートとプライバシー", "en": "Tidepost · Support and privacy", "zh-Hant": "潮汐郵局 · 遊戲支援 · 隱私權政策", "ko": "파도 우체국 · 게임 지원 · 개인정보 처리방침", "es": "Tidepost · Ayuda del juego · Política de privacidad", "fr": "Tidepost · Aide du jeu · Politique de confidentialité", "de": "Tidepost · Spielhilfe · Datenschutz", "pt-BR": "Tidepost · Suporte ao jogo · Política de privacidade", "it": "Tidepost · Assistenza per il gioco · Informativa sulla privacy", "id": "Tidepost · Bantuan game · Kebijakan privasi", "ru": "Tidepost · Помощь по игре · Политика конфиденциальности", "vi": "Tidepost · Hỗ trợ trò chơi · Chính sách quyền riêng tư", "tr": "Tidepost · Oyun desteği · Gizlilik politikası"};
+  function match(value) {
+    if (!value) return;
+    let tag;
+    try { tag = new Intl.Locale(value.replace(/_/g, "-")); }
+    catch { return; }
+    if (tag.language === "zh") {
+      if (tag.script === "Hans") return "zh-Hans";
+      return tag.script === "Hant" || ["TW","HK","MO"].includes(tag.region) ? "zh-Hant" : "zh-Hans";
+    }
+    if (tag.language === "pt") return "pt-BR";
+    if (Object.prototype.hasOwnProperty.call(titles, tag.language)) return tag.language;
+  }
   const preference = match(new URLSearchParams(location.search).get("lang"));
   const browsers = navigator.languages?.length ? navigator.languages : [navigator.language];
   const language = preference || browsers.map(match).find(Boolean) || "en";
@@ -29,8 +39,8 @@ header{color:white;background:radial-gradient(ellipse at 88% 15%,#ffffff16,trans
 .top{justify-content:space-between;gap:1rem;margin-bottom:2rem}
 .brand{font-size:.82rem;letter-spacing:.13em;font-weight:700;gap:.8rem;color:var(--gold)}
 svg{width:2.6rem;height:2.6rem}
-.languages{gap:.1rem;font-size:.9rem}
-.languages a{padding:.45rem .7rem;text-decoration:none;border-radius:.5rem;color:white}
+.languages{gap:.2rem .1rem;font-size:.9rem;max-width:100%}
+.languages a{padding:.42rem .64rem;text-decoration:none;border-radius:.5rem;color:white}
 .languages a:hover,.languages a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
 .languages a[aria-current]{background:var(--gold);color:var(--ink);font-weight:700}
 nav{gap:.65rem 1.25rem}
@@ -52,7 +62,18 @@ small{display:block;color:#45626a;margin:.5rem 0 1.2rem}
 footer{padding-block:1.35rem 2rem;font-size:.95rem}
 html[data-localized][lang="zh-Hans"] .translation:not([lang="zh-Hans"]),
 html[data-localized][lang="ja"] .translation:not([lang="ja"]),
-html[data-localized][lang="en"] .translation:not([lang="en"]){display:none}
+html[data-localized][lang="en"] .translation:not([lang="en"]),
+html[data-localized][lang="zh-Hant"] .translation:not([lang="zh-Hant"]),
+html[data-localized][lang="ko"] .translation:not([lang="ko"]),
+html[data-localized][lang="es"] .translation:not([lang="es"]),
+html[data-localized][lang="fr"] .translation:not([lang="fr"]),
+html[data-localized][lang="de"] .translation:not([lang="de"]),
+html[data-localized][lang="pt-BR"] .translation:not([lang="pt-BR"]),
+html[data-localized][lang="it"] .translation:not([lang="it"]),
+html[data-localized][lang="id"] .translation:not([lang="id"]),
+html[data-localized][lang="ru"] .translation:not([lang="ru"]),
+html[data-localized][lang="vi"] .translation:not([lang="vi"]),
+html[data-localized][lang="tr"] .translation:not([lang="tr"]){display:none}
 html:not([data-localized]) .translation+.translation{margin-top:2rem}
 html:not([data-localized]) .languages{display:none}
 @media print{header,header a,.brand{background:white;color:var(--ink)}.languages,nav{display:none}section{padding-block:1rem}h2,h3{break-after:avoid}}
@@ -66,11 +87,33 @@ html:not([data-localized]) .languages{display:none}
 <a href="?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
 <a href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
 <a href="?lang=en" lang="en" hreflang="en">English</a>
+<a href="?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="?lang=ko" lang="ko" hreflang="ko">한국어</a>
+<a href="?lang=es" lang="es" hreflang="es">Español</a>
+<a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+<a href="?lang=de" lang="de" hreflang="de">Deutsch</a>
+<a href="?lang=pt-BR" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="?lang=it" lang="it" hreflang="it">Italiano</a>
+<a href="?lang=id" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="?lang=ru" lang="ru" hreflang="ru">Русский</a>
+<a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a>
+<a href="?lang=tr" lang="tr" hreflang="tr">Türkçe</a>
 </div>
 </div>
 <div class="translation" lang="zh-Hans"><h1>潮汐邮局</h1><p>海岛来信，等你送达。</p><nav><a href="#support">游戏支持</a><a href="#privacy">隐私政策</a><a href="mailto:jiejuefuyou@gmail.com">联系开发者</a></nav></div>
 <div class="translation" lang="ja"><h1>潮風郵便局</h1><p>島から島へ、小さな船で手紙を届けよう。</p><nav><a href="#support">ゲームサポート</a><a href="#privacy">プライバシーポリシー</a><a href="mailto:jiejuefuyou@gmail.com">お問い合わせ</a></nav></div>
 <div class="translation" lang="en"><h1>Tidepost</h1><p>A little boat, a bag of letters and a lighthouse to find.</p><nav><a href="#support">Game support</a><a href="#privacy">Privacy policy</a><a href="mailto:jiejuefuyou@gmail.com">Contact the developer</a></nav></div>
+<div class="translation" lang="zh-Hant"><h1>潮汐郵局</h1><p>開船穿梭島嶼，把信送到燈塔。</p><nav><a href="#support">遊戲支援</a><a href="#privacy">隱私權政策</a><a href="mailto:jiejuefuyou@gmail.com">聯絡開發者</a></nav></div>
+<div class="translation" lang="ko"><h1>파도 우체국</h1><p>섬을 오가며 편지를 배달하세요.</p><nav><a href="#support">게임 지원</a><a href="#privacy">개인정보 처리방침</a><a href="mailto:jiejuefuyou@gmail.com">개발자에게 문의</a></nav></div>
+<div class="translation" lang="es"><h1>Tidepost</h1><p>Lleva las cartas de isla en isla.</p><nav><a href="#support">Ayuda del juego</a><a href="#privacy">Política de privacidad</a><a href="mailto:jiejuefuyou@gmail.com">Contactar con el desarrollador</a></nav></div>
+<div class="translation" lang="fr"><h1>Tidepost</h1><p>Distribuez le courrier d’île en île.</p><nav><a href="#support">Aide du jeu</a><a href="#privacy">Politique de confidentialité</a><a href="mailto:jiejuefuyou@gmail.com">Contacter le développeur</a></nav></div>
+<div class="translation" lang="de"><h1>Tidepost</h1><p>Bring die Post von Insel zu Insel.</p><nav><a href="#support">Spielhilfe</a><a href="#privacy">Datenschutz</a><a href="mailto:jiejuefuyou@gmail.com">Entwickler kontaktieren</a></nav></div>
+<div class="translation" lang="pt-BR"><h1>Tidepost</h1><p>Leve as cartas de ilha em ilha.</p><nav><a href="#support">Suporte ao jogo</a><a href="#privacy">Política de privacidade</a><a href="mailto:jiejuefuyou@gmail.com">Fale com o desenvolvedor</a></nav></div>
+<div class="translation" lang="it"><h1>Tidepost</h1><p>Consegna le lettere da un’isola all’altra.</p><nav><a href="#support">Assistenza per il gioco</a><a href="#privacy">Informativa sulla privacy</a><a href="mailto:jiejuefuyou@gmail.com">Contatta lo sviluppatore</a></nav></div>
+<div class="translation" lang="id"><h1>Tidepost</h1><p>Antar surat dari pulau ke pulau.</p><nav><a href="#support">Bantuan game</a><a href="#privacy">Kebijakan privasi</a><a href="mailto:jiejuefuyou@gmail.com">Hubungi pengembang</a></nav></div>
+<div class="translation" lang="ru"><h1>Tidepost</h1><p>Развозите письма между островами.</p><nav><a href="#support">Помощь по игре</a><a href="#privacy">Политика конфиденциальности</a><a href="mailto:jiejuefuyou@gmail.com">Написать разработчику</a></nav></div>
+<div class="translation" lang="vi"><h1>Tidepost</h1><p>Đưa thư từ đảo này sang đảo khác.</p><nav><a href="#support">Hỗ trợ trò chơi</a><a href="#privacy">Chính sách quyền riêng tư</a><a href="mailto:jiejuefuyou@gmail.com">Liên hệ nhà phát triển</a></nav></div>
+<div class="translation" lang="tr"><h1>Tidepost</h1><p>Adalar arasında mektup taşı.</p><nav><a href="#support">Oyun desteği</a><a href="#privacy">Gizlilik politikası</a><a href="mailto:jiejuefuyou@gmail.com">Geliştiriciye ulaş</a></nav></div>
 </div></header>
 <main>
 <section id="support">
@@ -80,7 +123,7 @@ html:not([data-localized]) .languages{display:none}
 <h3>提示用完了，能继续玩吗？</h3>
 <p>全部关卡都能免费完成，可无限撤销或重来。每五关的首次通关会奖励一次提示，每日挑战首次通关可得两次提示。新的一天首次打开游戏还有一次补给。选择看完一条激励广告可获得三次提示。广告缺货、网络中断或未达到奖励条件时，游戏仍然可玩。</p>
 <h3>如何恢复通行证？</h3>
-<p>灯塔通行证为一次性非消耗型购买。请登录原购买所用的 Apple 账户，联网后进入「船坞」，选择「恢复购买」。这会恢复无限提示与星灯号，不会恢复其他设备上的游戏进度。已退款或撤销的购买不能恢复。可通过 <a href="https://reportaproblem.apple.com/">Apple 处理购买问题</a>。</p>
+<p>灯塔通行证为一次性非消耗型购买。请登录原购买所用的 Apple 账户，联网后进入「船坞」，选择「恢复购买」。这会恢复无限提示与星灯号，并停止加载新广告，不会恢复其他设备上的游戏进度。已退款或撤销的购买不能恢复。可通过 <a href="https://reportaproblem.apple.com/">Apple 处理购买问题</a>。</p>
 <h3>遇到其他问题</h3>
 <p>请发邮件至 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，注明设备型号、iOS 版本、关卡和问题出现前的操作。请勿发送密码、验证码或付款资料。</p></div>
 <div class="translation" lang="ja"><h2>ゲームサポート</h2>
@@ -101,6 +144,105 @@ html:not([data-localized]) .languages{display:none}
 <p>The Lighthouse Pass is a one-time purchase. Sign in with the Apple Account you used to buy it. Connect to the internet, open Dock and choose Restore purchases. This restores unlimited hints and the Starlight boat and stops new ad requests. It won’t bring back progress from another device. Refunded or revoked purchases can’t be restored. For billing issues, <a href="https://reportaproblem.apple.com/">contact Apple</a>.</p>
 <h3>Need more help?</h3>
 <p>Email <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> with your device model, iOS version, level number and what you did just before the issue. Please leave out passwords, verification codes and payment details.</p></div>
+<div class="translation" lang="zh-Hant"><h2>遊戲支援</h2>
+<h3>如何停船並送信？</h3>
+<p>上下左右滑動，小船會在海圖邊緣、礁石前或金色浮標上停下。從漩渦的另一端出來時會保持原方向。收齊所有信件，再停在燈塔上。第一關先向右，再向上。</p>
+<h3>提示用完了怎麼辦？</h3>
+<p>全部關卡、復原上一步和重玩都免費。首次通過第 5、10、15 關等每第 5 關可得 1 次提示，每天首次完成「每日挑戰」可得 2 次，隔天開啟遊戲再補 1 次。也可自願看完獎勵廣告，符合條件並關閉後可得 3 次提示。離線或沒有廣告時仍能遊玩。</p>
+<h3>如何回復燈塔通行證？</h3>
+<p>燈塔通行證 是一次買斷的非消耗型項目，永久解鎖無限提示與「星燈號」船隻。請連上網路，用購買時的 Apple 帳號登入，前往「船塢 → 回復購買項目」。確認後便會停用廣告。這不會同步其他裝置的進度。已退款或撤銷的購買無法回復。帳款問題請<a href="https://reportaproblem.apple.com/">聯絡 Apple</a>。</p>
+<h3>還有其他問題嗎？</h3>
+<p>請來信 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，提供裝置型號、iOS 版本、關卡或場次及問題發生前的操作。請勿提供密碼、驗證碼或付款資料。</p></div>
+<div class="translation" lang="ko"><h2>게임 지원</h2>
+<h3>배를 멈추고 편지를 배달하려면?</h3>
+<p>상하좌우로 밀면 배가 지도 끝, 암초 앞 또는 금색 부표 위에서 멈춥니다. 소용돌이에 들어가면 짝이 되는 출구에서 같은 방향으로 나옵니다. 편지를 모두 모은 뒤 등대에서 멈추세요. 첫 스테이지는 오른쪽, 그다음 위로 미세요.</p>
+<h3>힌트를 다 써도 되나요?</h3>
+<p>모든 스테이지와 실행 취소, 재시도는 무료입니다. 5, 10, 15 등 매 5번째 스테이지를 처음 완료하면 힌트 1개, ‘오늘의 도전’을 매일 처음 완료하면 2개, 날짜가 바뀐 뒤 처음 열면 1개를 받습니다. 선택한 보상형 광고를 끝까지 보고 조건을 충족한 뒤 닫으면 3개를 받습니다. 오프라인이나 광고가 없을 때도 플레이할 수 있습니다.</p>
+<h3>등대 패스 복원 방법</h3>
+<p>등대 패스 상품은 한 번만 구매하는 비소모품입니다. 힌트를 무제한으로 사용하고 ‘별빛호’ 배를 영구 소장합니다. 인터넷에 연결해 구매에 사용한 Apple 계정으로 로그인한 뒤 ‘부두 → 구입 내역 복원’을 선택하세요. 구매가 확인되면 새 광고를 불러오지 않습니다. 다른 기기의 진행 상황은 복원되지 않으며 환불 또는 취소된 구매는 복원할 수 없습니다. 결제 문제는 <a href="https://reportaproblem.apple.com/">Apple 지원</a>에서 문의하세요.</p>
+<h3>도움이 더 필요하신가요?</h3>
+<p>기기 모델, iOS 버전, 스테이지나 레이스 번호, 문제 직전의 조작을 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> 주소로 보내 주세요. 비밀번호, 인증 코드, 결제 정보는 보내지 마세요.</p></div>
+<div class="translation" lang="es"><h2>Ayuda del juego</h2>
+<h3>¿Cómo detengo el barco y entrego las cartas?</h3>
+<p>Desliza arriba, abajo, a izquierda o derecha. El barco para en el borde del mapa, ante un arrecife o en una boya dorada. Los remolinos van por parejas y mantienen el rumbo. Recoge todas las cartas y detente en el faro. En el primer nivel, ve a la derecha y luego arriba.</p>
+<h3>¿Puedo jugar sin pistas?</h3>
+<p>Todos los niveles, deshacer y reiniciar son gratis. Obtienes una pista al superar por primera vez cada quinto nivel (5, 10, 15…), dos en la primera victoria diaria en «Desafío» y una al abrir el juego en un nuevo día. Si quieres, ve un anuncio completo y ciérralo para recibir tres pistas tras confirmarse la recompensa. Puedes jugar sin conexión o sin anuncios.</p>
+<h3>¿Cómo restauro el pase?</h3>
+<p>«Pase del Faro» es una compra única no consumible. Desbloquea para siempre pistas ilimitadas y el barco «Estrella». Conéctate a internet e inicia sesión con la cuenta de Apple de la compra. Ve a «Muelle → Restaurar compras». Al confirmar el pase se dejan de cargar anuncios. No se recupera el progreso de otros dispositivos ni las compras reembolsadas o revocadas. Para problemas de facturación, <a href="https://reportaproblem.apple.com/">contacta con Apple</a>.</p>
+<h3>¿Necesitas más ayuda?</h3>
+<p>Escribe a <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> con el modelo de dispositivo, la versión de iOS, el nivel o la carrera y lo que hiciste antes del problema. No envíes contraseñas, códigos de verificación ni datos de pago.</p></div>
+<div class="translation" lang="fr"><h2>Aide du jeu</h2>
+<h3>Comment arrêter le bateau et livrer les lettres ?</h3>
+<p>Balayez vers le haut, le bas, la gauche ou la droite. Le bateau s’arrête au bord de la carte, devant un récif ou sur une bouée dorée. Les tourbillons vont par paires et conservent le cap. Ramassez toutes les lettres puis arrêtez-vous au phare. Au premier niveau, allez à droite puis vers le haut.</p>
+<h3>Puis-je jouer sans indices ?</h3>
+<p>Tous les niveaux, les annulations et les reprises sont gratuits. Gagnez un indice à la première réussite de chaque cinquième niveau (5, 10, 15…), deux à la première réussite du jour dans « Défi du jour » et un à la première ouverture d’une nouvelle journée. Vous pouvez regarder une pub en entier puis la fermer pour obtenir trois indices après confirmation. Vous pouvez jouer hors ligne ou sans pub.</p>
+<h3>Comment restaurer le pass ?</h3>
+<p>« Pass du phare » est un achat unique non consommable. Il donne à vie des indices illimités et le bateau « Étoile ». Connectez-vous à Internet et utilisez le compte Apple de l’achat. Ouvrez « Quai → Restaurer les achats ». Une fois le pass confirmé, le chargement des pubs cesse. La progression sur un autre appareil et les achats remboursés ou révoqués ne sont pas restaurés. Pour la facturation, <a href="https://reportaproblem.apple.com/">contactez Apple</a>.</p>
+<h3>Besoin d’aide ?</h3>
+<p>Écrivez à <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> en indiquant le modèle de votre appareil, la version d’iOS, le niveau ou la course et vos actions juste avant le problème. N’envoyez ni mot de passe, ni code de vérification, ni données de paiement.</p></div>
+<div class="translation" lang="de"><h2>Spielhilfe</h2>
+<h3>Wie halte ich an und liefere Briefe ab?</h3>
+<p>Wische nach oben, unten, links oder rechts. Das Boot hält am Kartenrand, vor einem Riff oder auf einer goldenen Boje. Durch verbundene Strudel bleibt die Richtung gleich. Sammle alle Briefe und halte am Leuchtturm. Im ersten Level geht es rechts und dann nach oben.</p>
+<h3>Geht es auch ohne Tipps?</h3>
+<p>Alle Level, Rückgängig und Neustart sind kostenlos. Beim ersten Abschluss jedes fünften Levels (5, 10, 15 …) gibt es einen Tipp, beim ersten Tagessieg in „Tagestour“ zwei und beim ersten Öffnen an einem neuen Tag einen. Freiwillig kannst du eine Anzeige ganz ansehen und schließen. Nach Bestätigung erhältst du drei Tipps. Du kannst offline und ohne Werbung spielen.</p>
+<h3>Wie stelle ich den Pass wieder her?</h3>
+<p>„Leuchtturmpass“ ist ein einmaliger, nicht verbrauchbarer Kauf. Er schaltet unbegrenzte Tipps und das Boot „Sternlicht“ dauerhaft frei. Verbinde dich mit dem Internet, melde dich mit dem Apple Account des Kaufs an und wähle „Steg → Käufe wiederherstellen“. Nach Bestätigung lädt das Spiel keine Werbung mehr. Fortschritte anderer Geräte sowie erstattete oder widerrufene Käufe lassen sich so nicht wiederherstellen. Bei Abrechnungsfragen hilft der <a href="https://reportaproblem.apple.com/">Apple Support</a>.</p>
+<h3>Weitere Fragen?</h3>
+<p>Schreibe an <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>. Nenne Gerätemodell, iOS-Version, Level oder Rennen und deine letzten Schritte vor dem Problem. Sende keine Passwörter, Bestätigungscodes oder Zahlungsdaten.</p></div>
+<div class="translation" lang="pt-BR"><h2>Suporte ao jogo</h2>
+<h3>Como parar o barco e entregar as cartas?</h3>
+<p>Deslize para cima, baixo, esquerda ou direita. O barco para na borda do mapa, antes de um recife ou sobre uma boia dourada. Ao entrar num redemoinho, sai pelo outro na mesma direção. Pegue todas as cartas e pare no farol. Na primeira fase, vá à direita e depois para cima.</p>
+<h3>Posso jogar sem dicas?</h3>
+<p>Todas as fases são grátis, inclusive desfazer e reiniciar. Ganhe uma dica ao concluir pela primeira vez cada quinta fase (5, 10, 15…), duas na primeira vitória diária em “Desafio” e uma na primeira abertura de um novo dia. Se quiser, veja um anúncio inteiro e feche-o. Após a confirmação, receba três dicas. Dá para jogar sem internet e sem anúncios.</p>
+<h3>Como restaurar o passe?</h3>
+<p>“Passe do Farol” é uma compra única não consumível. Libera para sempre dicas ilimitadas e o barco “Estrela”. Conecte-se à internet, entre com a Conta Apple usada na compra e selecione “Cais → Restaurar compras”. Após a confirmação, o jogo para de carregar anúncios. Isso não recupera o progresso de outro aparelho nem compras reembolsadas ou revogadas. Para questões de cobrança, <a href="https://reportaproblem.apple.com/">fale com a Apple</a>.</p>
+<h3>Precisa de mais ajuda?</h3>
+<p>Escreva para <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> com o modelo do aparelho, a versão do iOS, a fase ou corrida e o que fez antes do problema. Não envie senhas, códigos de verificação ou dados de pagamento.</p></div>
+<div class="translation" lang="it"><h2>Assistenza per il gioco</h2>
+<h3>Come fermo la barca e consegno la posta?</h3>
+<p>Scorri in alto, in basso, a destra o a sinistra. La barca si ferma al bordo della mappa, davanti a uno scoglio o su una boa dorata. I vortici sono collegati a coppie e mantengono la direzione. Raccogli tutte le lettere e fermati sul faro. Nel primo livello vai a destra e poi in alto.</p>
+<h3>Posso giocare senza suggerimenti?</h3>
+<p>Livelli, annullamenti e riavvii sono gratuiti. Ottieni un suggerimento al primo completamento di ogni quinto livello (5, 10, 15…), due alla prima vittoria del giorno in «Sfida» e uno alla prima apertura di un nuovo giorno. Se vuoi, guarda uno spot intero e chiudilo per riceverne tre dopo la conferma. Puoi giocare offline e senza spot.</p>
+<h3>Come ripristino il pass?</h3>
+<p>«Pass del faro» è un acquisto unico non consumabile. Sblocca per sempre suggerimenti illimitati e la barca «Stella». Collegati a internet, accedi con l’Apple Account usato per l’acquisto e scegli «Molo → Ripristina acquisti». Dopo la conferma il gioco non carica più pubblicità. Non si recuperano progressi di altri dispositivi né acquisti rimborsati o revocati. Per problemi di fatturazione, <a href="https://reportaproblem.apple.com/">contatta Apple</a>.</p>
+<h3>Serve altro aiuto?</h3>
+<p>Scrivi a <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> indicando modello del dispositivo, versione di iOS, livello o gara e azioni subito precedenti al problema. Non inviare password, codici di verifica o dati di pagamento.</p></div>
+<div class="translation" lang="id"><h2>Bantuan game</h2>
+<h3>Bagaimana cara berhenti dan mengantar surat?</h3>
+<p>Geser ke atas, bawah, kiri, atau kanan. Perahu berhenti di tepi peta, di depan karang, atau di pelampung emas. Masuk pusaran air dan keluar dari pasangannya dengan arah yang sama. Ambil semua surat lalu berhenti di mercusuar. Di level pertama geser ke kanan lalu ke atas.</p>
+<h3>Bisa bermain tanpa petunjuk?</h3>
+<p>Semua level, urungkan langkah, dan mulai ulang gratis. Dapatkan satu petunjuk saat pertama kali menuntaskan tiap level kelipatan lima (5, 10, 15…), dua saat pertama kali menang tiap hari di “Harian”, dan satu saat pertama membuka game pada hari baru. Jika mau, tonton iklan sampai selesai lalu tutup. Kamu mendapat tiga petunjuk setelah hadiah dikonfirmasi. Kamu tetap bisa bermain tanpa internet atau iklan.</p>
+<h3>Bagaimana cara memulihkan pas?</h3>
+<p>“Pas Mercusuar” adalah pembelian satu kali yang tidak habis pakai. Petunjuk tanpa batas dan perahu “Bintang” terbuka selamanya. Sambungkan ke internet, masuk dengan Akun Apple yang dipakai saat membeli, lalu pilih “Dermaga → Pulihkan pembelian”. Setelah terkonfirmasi, game berhenti memuat iklan. Progres dari perangkat lain maupun pembelian yang dicabut atau dananya dikembalikan tidak dapat dipulihkan. Untuk masalah tagihan, <a href="https://reportaproblem.apple.com/">hubungi Apple</a>.</p>
+<h3>Perlu bantuan lain?</h3>
+<p>Kirim email ke <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>. Sebutkan model perangkat, versi iOS, level atau balapan, dan langkah sebelum masalah terjadi. Jangan kirim kata sandi, kode verifikasi, atau data pembayaran.</p></div>
+<div class="translation" lang="ru"><h2>Помощь по игре</h2>
+<h3>Как остановиться и доставить почту?</h3>
+<p>Смахните вверх, вниз, влево или вправо. Лодка остановится у края карты, перед рифом или на золотом буе. Водовороты попарно связаны и сохраняют направление. Соберите все письма и остановитесь на маяке. На первом уровне двигайтесь вправо, затем вверх.</p>
+<h3>Можно играть без подсказок?</h3>
+<p>Все уровни, отмена ходов и перезапуск бесплатны. Первое прохождение каждого пятого уровня (5, 10, 15…) даёт подсказку, первая победа дня в режиме «Задание» — две, первый запуск в новый день — ещё одну. По желанию досмотрите рекламу и закройте её. После подтверждения получите три подсказки. Играть можно и без сети или рекламы.</p>
+<h3>Как восстановить пропуск?</h3>
+<p>«Пропуск маяка» — разовая нерасходуемая покупка. Навсегда открывает неограниченные подсказки и лодку «Звёздочка». Подключитесь к интернету, войдите в аккаунт Apple, с которого сделана покупка, и выберите «Пристань → Восстановить покупки». После подтверждения реклама больше не загружается. Прогресс с других устройств, покупки с возвратом средств и отозванные покупки не восстанавливаются. С вопросами об оплате обратитесь в <a href="https://reportaproblem.apple.com/">службу поддержки Apple</a>.</p>
+<h3>Нужна помощь?</h3>
+<p>Напишите на <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>. Укажите модель устройства, версию iOS, номер уровня или заезда и действия перед сбоем. Не отправляйте пароли, коды подтверждения и платёжные данные.</p></div>
+<div class="translation" lang="vi"><h2>Hỗ trợ trò chơi</h2>
+<h3>Làm sao dừng thuyền và giao thư?</h3>
+<p>Vuốt lên, xuống, trái hoặc phải. Thuyền dừng ở mép bản đồ, trước đá ngầm hoặc trên phao vàng. Vào một xoáy nước, bạn ra ở xoáy còn lại theo cùng hướng. Thu đủ thư và dừng tại hải đăng. Màn đầu hãy vuốt phải rồi lên.</p>
+<h3>Hết gợi ý có chơi được không?</h3>
+<p>Mọi màn chơi, hoàn tác và chơi lại đều miễn phí. Bạn nhận một gợi ý khi lần đầu vượt mỗi màn thứ năm (5, 10, 15…), hai khi lần đầu thắng “Mỗi ngày” mỗi ngày và một khi mở trò chơi lần đầu trong ngày mới. Nếu muốn, hãy xem hết rồi đóng quảng cáo để nhận ba gợi ý sau khi xác nhận thưởng. Bạn vẫn chơi được khi không có mạng hoặc quảng cáo.</p>
+<h3>Làm sao để khôi phục vé?</h3>
+<p>“Vé Hải Đăng” là vật phẩm không tiêu hao, chỉ mua một lần. Mở vĩnh viễn gợi ý không giới hạn và thuyền “Ánh Sao”. Kết nối mạng, đăng nhập bằng Tài khoản Apple đã dùng để mua và chọn “Bến tàu → Khôi phục giao dịch mua”. Khi vé được xác nhận, trò chơi ngừng tải quảng cáo. Không thể khôi phục tiến độ từ thiết bị khác hoặc giao dịch đã hoàn tiền hay thu hồi. Về thanh toán, hãy <a href="https://reportaproblem.apple.com/">liên hệ Apple</a>.</p>
+<h3>Bạn cần trợ giúp thêm?</h3>
+<p>Gửi email đến <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> kèm kiểu máy, phiên bản iOS, màn hoặc chặng đua và thao tác ngay trước khi xảy ra sự cố. Không gửi mật khẩu, mã xác minh hoặc thông tin thanh toán.</p></div>
+<div class="translation" lang="tr"><h2>Oyun desteği</h2>
+<h3>Tekneyi nasıl durdurup posta teslim ederim?</h3>
+<p>Yukarı, aşağı, sola veya sağa kaydır. Tekne harita kenarında, kayalık önünde veya altın şamandırada durur. Girdaba girince eşinden aynı yönde çıkarsın. Tüm mektupları topla ve fenerde dur. İlk bölümde önce sağa sonra yukarı kaydır.</p>
+<h3>İpucu olmadan oynayabilir miyim?</h3>
+<p>Tüm bölümler, geri alma ve yeniden başlatma ücretsizdir. Her beşinci bölümü (5, 10, 15…) ilk bitirdiğinde bir, “Günlük” modunda günün ilk galibiyetinde iki, yeni günde oyunu ilk açtığında bir ipucu alırsın. İstersen reklamı sonuna kadar izle ve kapat. Ödül doğrulanınca üç ipucu alırsın. İnternet veya reklam olmadan da oynayabilirsin.</p>
+<h3>Kartı nasıl geri yüklerim?</h3>
+<p>“Fener Kartı” bir kez satın alınan, tükenmeyen bir üründür. Sınırsız ipuçlarını ve “Yıldız” teknesini kalıcı olarak açar. İnternete bağlan, satın alma işleminde kullandığın Apple Hesabı ile giriş yap ve “İskele → Satın alımları geri yükle” yolunu izle. Kart doğrulanınca yeni reklam yüklenmez. Başka cihazların ilerlemesi, iade edilen veya iptal edilen satın alımlar geri yüklenmez. Ödeme sorunları için <a href="https://reportaproblem.apple.com/">Apple Destek</a> ile iletişime geç.</p>
+<h3>Başka bir sorun mu var?</h3>
+<p>Cihaz modelini, iOS sürümünü, bölüm veya yarış numarasını ve sorundan önce ne yaptığını <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> adresine yaz. Parola, doğrulama kodu veya ödeme bilgisi gönderme.</p></div>
 </section>
 <section id="privacy">
 <div class="translation" lang="zh-Hans"><h2>隐私政策</h2><small>更新于 2026 年 12 月 12 日</small>
@@ -130,6 +272,105 @@ html:not([data-localized]) .languages{display:none}
 <p>Google Mobile Ads, User Messaging Platform and relevant ad partners may process your IP address and approximate location inferred from it, device identifiers, ad impressions and interactions, performance data, consent choices and crash reports. They use these to deliver and measure ads, diagnose issues and prevent invalid traffic. This may also apply to non-personalized ads. Where available, change your choices in Settings under Ad privacy options. Read <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from partner apps</a> and <a href="https://policies.google.com/privacy?hl=en">how it retains and manages data</a>.</p>
 <h3>Purchases and support</h3>
 <p>Apple handles payments. The game uses StoreKit to verify transactions and entitlements without receiving your card details. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. If you contact us, we use your email address and message to respond. We keep them only as long as necessary to provide support and meet applicable obligations. To request access, correction or deletion, use the support email above. For information handled independently by third parties, you can also use the contact channels in their privacy policies.</p></div>
+<div class="translation" lang="zh-Hant"><h2>隱私權政策</h2><small>更新於 2026 年 12 月 12 日</small>
+<p>本政策適用於 iPhone 版《潮汐郵局》。遊戲無須註冊帳號，也不會要求使用相機、麥克風、聯絡人或精確位置。</p>
+<h3>裝置上的資料</h3>
+<p>成績、進度、每日紀錄、提示次數、船隻外觀和設定會儲存在裝置上。開發者未提供雲端存檔或玩家排行榜。刪除 App 和資料即可清除本機紀錄。系統備份請自行管理。</p>
+<h3>廣告與選擇</h3>
+<p>觀看廣告完全自願。未買斷時，開啟「船塢」或提示補給畫面可能會顯示 Google 的同意表單。取得許可後，遊戲才會準備獎勵廣告，由你選擇是否播放。遊戲要求非個人化廣告，並停用廣告 SDK 的發布商第一方 ID 和概略位置自動收集功能。確認通行證權益後便不再載入新廣告。</p>
+<p>為了投放及衡量廣告、診斷問題與防範無效流量，Google Mobile Ads, User Messaging Platform 和相關廣告合作夥伴可能處理 IP 位址及由此推估的概略位置、裝置識別碼、廣告曝光和互動、效能、同意選項與當機報告。非個人化廣告也可能涉及上述處理。若有提供，可在「設定 → 廣告隱私選項」變更選擇。詳見<a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何使用合作夥伴應用程式的資料</a>和<a href="https://policies.google.com/privacy?hl=zh-TW">資料保留與管理</a>。</p>
+<h3>購買與支援</h3>
+<p>Apple 負責收款。遊戲透過 StoreKit 驗證交易及權益，不會取得你的付款卡資料。請參閱<a href="https://www.apple.com/legal/privacy/">Apple 隱私權政策</a>。若你聯絡支援團隊，我們會使用你的電子郵件地址及來信內容回應，僅在提供支援及履行適用義務所需的期間內保留。請透過上述信箱要求查詢、更正或刪除資料。對於第三方獨立處理的資料，也可循其隱私權政策的聯絡管道提出要求。</p></div>
+<div class="translation" lang="ko"><h2>개인정보 처리방침</h2><small>2026년 12월 12일 업데이트</small>
+<p>이 방침은 iPhone용 파도 우체국 게임에 적용됩니다. 게임 계정이 필요 없으며 카메라, 마이크, 연락처, 정확한 위치에 대한 접근 권한을 요청하지 않습니다.</p>
+<h3>기기에 저장되는 정보</h3>
+<p>점수, 진행 상황, 일일 기록, 힌트 수, 배 외관 및 설정은 기기에 저장됩니다. 개발자는 클라우드 저장소나 플레이어 순위표를 운영하지 않습니다. 앱과 데이터를 삭제하면 기기 기록이 지워집니다. 시스템 백업은 직접 관리하세요.</p>
+<h3>광고와 선택권</h3>
+<p>광고 시청은 선택 사항입니다. 패스가 없으면 ‘부두’ 또는 힌트 충전 화면을 열 때 Google 동의 양식이 표시될 수 있습니다. 허용된 경우에만 보상형 광고를 준비하고 직접 선택할 때만 재생합니다. 게임은 비개인 맞춤 광고를 요청하며, 광고 SDK의 게시자 퍼스트 파티 ID와 대략적인 위치 자동 수집 기능을 끕니다. 패스가 확인되면 새 광고를 불러오지 않습니다.</p>
+<p>광고 게재와 측정, 문제 진단, 무효 트래픽 방지를 위해 Google Mobile Ads, User Messaging Platform 및 관련 광고 파트너는 IP 주소와 이를 통해 추정한 대략적인 위치, 기기 식별자, 광고 노출 및 상호작용, 성능, 동의 선택 사항, 비정상 종료 보고서를 처리할 수 있습니다. 비개인 맞춤 광고에도 적용될 수 있습니다. 제공되는 경우 ‘설정 → 광고 개인 정보 설정’에서 선택을 변경할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 파트너 앱 정보 사용 방법</a> 및 <a href="https://policies.google.com/privacy?hl=ko">데이터 보관 및 관리</a> 문서를 참조하세요.</p>
+<h3>구매와 지원</h3>
+<p>Apple이 결제를 처리합니다. 게임은 카드 정보를 받지 않고 StoreKit으로 거래와 이용 권한을 확인합니다. <a href="https://www.apple.com/legal/privacy/">Apple 개인정보 처리방침</a> 문서를 참조하세요. 문의 시 이메일 주소와 메시지를 답변에 사용하며 지원 및 관련 의무 이행에 필요한 기간만 보관합니다. 열람, 정정, 삭제 요청은 위 이메일로 보내 주세요. 제3자가 독립적으로 처리하는 정보는 해당 개인정보 처리방침의 연락처로도 요청할 수 있습니다.</p></div>
+<div class="translation" lang="es"><h2>Política de privacidad</h2><small>Actualizada el 12 de diciembre de 2026</small>
+<p>Esta política se aplica a Tidepost para iPhone. No necesitas una cuenta de juego. No pedimos acceso a la cámara, al micrófono, a los contactos ni a tu ubicación precisa.</p>
+<h3>Datos del dispositivo</h3>
+<p>Las puntuaciones, el progreso, los registros diarios, las pistas disponibles, el aspecto del barco y los ajustes se guardan en el dispositivo. El desarrollador no gestiona partidas en la nube ni clasificaciones. Para borrar los registros locales, elimina la app y sus datos. Tú gestionas las copias del sistema por separado.</p>
+<h3>Anuncios y preferencias</h3>
+<p>Ver anuncios es opcional. Si no tienes el pase, al abrir «Muelle» o la pantalla de recarga de pistas puede aparecer el formulario de consentimiento de Google. Solo se prepara un anuncio con recompensa si está permitido y solo se reproduce si lo eliges. La app solicita anuncios no personalizados y desactiva el identificador propio del editor y la recopilación automática de la ubicación aproximada del SDK de anuncios. Al confirmar el pase se dejan de cargar anuncios.</p>
+<p>Google Mobile Ads, User Messaging Platform y los socios publicitarios pertinentes pueden tratar tu IP y la ubicación aproximada deducida de ella, identificadores del dispositivo, impresiones e interacciones con anuncios, rendimiento, decisiones de consentimiento e informes de fallos. Se usan para mostrar y medir anuncios, diagnosticar problemas y evitar tráfico no válido, incluso con anuncios no personalizados. Si está disponible, cambia tus preferencias en «Ajustes → Privacidad de anuncios». Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo usa Google los datos de apps asociadas</a> y <a href="https://policies.google.com/privacy?hl=es">Conservación y gestión de datos</a>.</p>
+<h3>Compras y asistencia</h3>
+<p>Apple procesa los pagos. El juego verifica las transacciones y los derechos adquiridos con StoreKit sin recibir los datos de tu tarjeta. Consulta la <a href="https://www.apple.com/legal/privacy/">Política de privacidad de Apple</a>. Si nos escribes, usamos tu correo y mensaje para responder. Los conservamos solo el tiempo necesario para ayudarte y cumplir las obligaciones aplicables. Para solicitar acceso, corrección o eliminación, escribe al correo de asistencia indicado arriba. Para datos tratados de forma independiente por terceros también puedes usar los contactos de sus políticas de privacidad.</p></div>
+<div class="translation" lang="fr"><h2>Politique de confidentialité</h2><small>Mise à jour le 12 décembre 2026</small>
+<p>Cette politique concerne Tidepost sur iPhone. Aucun compte de jeu n’est requis. Le jeu ne demande pas accès à la caméra, au micro, aux contacts ni à votre position précise.</p>
+<h3>Données sur votre appareil</h3>
+<p>Les scores, la progression, les résultats quotidiens, le solde d’indices, l’apparence du bateau et les réglages restent sur l’appareil. Le développeur ne gère ni sauvegarde en ligne ni classement. Supprimez l’app et ses données pour effacer les enregistrements locaux. Vous gérez séparément les sauvegardes du système.</p>
+<h3>Publicité et choix</h3>
+<p>Les pubs sont facultatives. Sans pass, ouvrir « Quai » ou l’écran de recharge des indices peut afficher le formulaire de consentement de Google. Le jeu prépare alors une pub avec récompense si cela est autorisé et ne la diffuse qu’à votre demande. Il demande des pubs non personnalisées et désactive l’identifiant propriétaire de l’éditeur ainsi que la collecte automatique de la position approximative du SDK publicitaire. Le chargement des pubs cesse dès confirmation du pass.</p>
+<p>Google Mobile Ads, User Messaging Platform et les partenaires publicitaires concernés peuvent traiter votre adresse IP, la position approximative qui en découle, les identifiants de l’appareil, les impressions et interactions publicitaires, les performances, les choix de consentement et les rapports de plantage. Ces données servent à diffuser et mesurer les pubs, à diagnostiquer les problèmes et à prévenir le trafic incorrect, même pour les pubs non personnalisées. Si disponible, modifiez vos choix dans « Réglages → Confidentialité des pubs ». Voir <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Utilisation par Google des données des applications partenaires</a> et <a href="https://policies.google.com/privacy?hl=fr">Conservation et gestion des données</a>.</p>
+<h3>Achats et assistance</h3>
+<p>Apple gère les paiements. Le jeu vérifie les transactions et les droits via StoreKit sans recevoir vos données de carte. Consultez la <a href="https://www.apple.com/legal/privacy/">Politique de confidentialité d’Apple</a>. En cas de demande, nous utilisons votre adresse et votre message pour répondre et ne les conservons que le temps nécessaire à l’assistance et au respect des obligations applicables. Écrivez à l’adresse ci-dessus pour demander l’accès, la rectification ou l’effacement. Pour les données traitées indépendamment par des tiers, vous pouvez aussi utiliser les contacts indiqués dans leurs politiques de confidentialité.</p></div>
+<div class="translation" lang="de"><h2>Datenschutz</h2><small>Stand 12. Dezember 2026</small>
+<p>Diese Hinweise gelten für Tidepost auf dem iPhone. Du brauchst kein Spielkonto. Das Spiel fordert keinen Zugriff auf Kamera, Mikrofon, Kontakte oder genauen Standort an.</p>
+<h3>Daten auf deinem Gerät</h3>
+<p>Punkte, Fortschritt, Tagesergebnisse, Tippvorrat, Bootsaussehen und Einstellungen bleiben auf deinem Gerät. Der Entwickler betreibt weder Cloud-Spielstände noch Ranglisten. Lösche die App mit ihren Daten, um lokale Einträge zu entfernen. Systemsicherungen verwaltest du selbst.</p>
+<h3>Werbung und deine Wahl</h3>
+<p>Werbung ist freiwillig. Ohne Pass kann beim Öffnen von „Steg“ oder des Tippvorrats das Einwilligungsformular von Google erscheinen. Nur wenn zulässig, wird eine Anzeige mit Belohnung vorbereitet und nur auf deinen Wunsch abgespielt. Die App fordert nicht personalisierte Werbung an und deaktiviert im Werbe-SDK die eigene ID des Publishers und die automatische Erfassung des ungefähren Standorts. Bei bestätigtem Pass lädt sie keine weiteren Anzeigen.</p>
+<p>Google Mobile Ads, User Messaging Platform und beteiligte Werbepartner können IP-Adresse und daraus abgeleiteten ungefähren Standort, Gerätekennungen, Anzeigenaufrufe und Interaktionen, Leistungsdaten, Einwilligungsentscheidungen und Absturzberichte verarbeiten. Das dient der Auslieferung und Messung von Werbung, der Diagnose und der Vermeidung ungültiger Zugriffe, auch bei nicht personalisierter Werbung. Falls verfügbar, ändere deine Wahl unter „Optionen → Datenschutz bei Werbung“. Siehe <a href="https://policies.google.com/technologies/partner-sites?hl=de">Googles Datennutzung in Partner-Apps</a> und <a href="https://policies.google.com/privacy?hl=de">Speicherung und Verwaltung</a>.</p>
+<h3>Käufe und Support</h3>
+<p>Apple wickelt Zahlungen ab. Das Spiel prüft Transaktionen und Berechtigungen über StoreKit, ohne Kartendaten zu erhalten. Siehe <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a>. Für Antworten verwenden wir deine E-Mail-Adresse und Nachricht. Wir speichern sie nur so lange, wie es für Support und geltende Verpflichtungen nötig ist. Für Auskunft, Berichtigung oder Löschung schreibe an die Adresse oben. Für eigenständig von Dritten verarbeitete Daten kannst du auch die Kontakte in deren Datenschutzhinweisen nutzen.</p></div>
+<div class="translation" lang="pt-BR"><h2>Política de privacidade</h2><small>Atualizada em 12 de dezembro de 2026</small>
+<p>Esta política vale para Tidepost no iPhone. Não é preciso criar uma conta de jogo. Não pedimos acesso à câmera, ao microfone, aos contatos nem à localização exata.</p>
+<h3>Dados no aparelho</h3>
+<p>Pontuação, progresso, registros diários, saldo de dicas, aparência do barco e ajustes ficam no aparelho. O desenvolvedor não mantém jogos salvos na nuvem nem classificações de jogadores. Apague o app e seus dados para remover os registros locais. Você gerencia os backups do sistema separadamente.</p>
+<h3>Anúncios e escolhas</h3>
+<p>Assistir a anúncios é opcional. Sem o passe, ao abrir “Cais” ou a tela de recarga de dicas, você poderá ver o formulário de consentimento do Google. O app prepara um anúncio premiado se permitido e só o reproduz se você quiser. Solicita anúncios não personalizados e desativa no SDK de anúncios o ID próprio do editor e a coleta automática da localização aproximada. Com o passe confirmado, não carrega novos anúncios.</p>
+<p>Google Mobile Ads, User Messaging Platform e os parceiros de publicidade envolvidos podem tratar seu IP e a localização aproximada inferida dele, identificadores do aparelho, impressões e interações com anúncios, desempenho, escolhas de consentimento e relatórios de falhas. Esses dados servem para exibir e medir anúncios, diagnosticar problemas e evitar tráfego inválido, mesmo em anúncios não personalizados. Se disponível, altere suas escolhas em “Ajustes → Privacidade de anúncios”. Consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">Como o Google usa informações de apps parceiros</a> e <a href="https://policies.google.com/privacy?hl=pt-BR">Retenção e gerenciamento de dados</a>.</p>
+<h3>Compras e suporte</h3>
+<p>A Apple processa pagamentos. O jogo verifica transações e direitos de compra com StoreKit sem receber os dados do cartão. Consulte a <a href="https://www.apple.com/legal/privacy/">Política de privacidade da Apple</a>. Usamos seu e-mail e mensagem para responder ao contato e os guardamos somente pelo tempo necessário ao suporte e às obrigações aplicáveis. Solicite acesso, correção ou exclusão pelo e-mail acima. Para informações tratadas de forma independente por terceiros, também é possível usar os canais das políticas de privacidade deles.</p></div>
+<div class="translation" lang="it"><h2>Informativa sulla privacy</h2><small>Aggiornata il 12 dicembre 2026</small>
+<p>Questa informativa riguarda Tidepost per iPhone. Non serve un account di gioco. Non chiediamo accesso alla fotocamera, al microfono, ai contatti o alla posizione precisa.</p>
+<h3>Dati sul dispositivo</h3>
+<p>Punteggi, progressi, risultati giornalieri, numero di suggerimenti, aspetto della barca e impostazioni restano sul dispositivo. Lo sviluppatore non gestisce salvataggi cloud né classifiche. Per cancellare i dati locali elimina l’app e i suoi dati. Gestisci separatamente i backup del sistema.</p>
+<h3>Pubblicità e scelte</h3>
+<p>Guardare gli spot è facoltativo. Se non hai il pass, aprendo «Molo» o la schermata di ricarica dei suggerimenti potresti vedere il modulo di consenso di Google. Solo se consentito, il gioco prepara uno spot con premio e lo riproduce solo su tua richiesta. Richiede annunci non personalizzati e disattiva nell’SDK pubblicitario l’ID proprietario dell’editore e la raccolta automatica della posizione approssimativa. Confermato il pass, non carica più spot.</p>
+<p>Google Mobile Ads, User Messaging Platform e i partner pubblicitari coinvolti possono trattare indirizzo IP e posizione approssimativa dedotta, identificativi del dispositivo, visualizzazioni e interazioni pubblicitarie, prestazioni, scelte di consenso e rapporti sugli arresti anomali. Servono a mostrare e misurare gli annunci, diagnosticare problemi e prevenire traffico non valido, anche per annunci non personalizzati. Se disponibile, cambia le scelte in «Impostazioni → Privacy degli annunci». Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it">Uso dei dati delle app partner da parte di Google</a> e <a href="https://policies.google.com/privacy?hl=it">Conservazione e gestione dei dati</a>.</p>
+<h3>Acquisti e assistenza</h3>
+<p>Apple gestisce i pagamenti. Il gioco verifica transazioni e diritti tramite StoreKit senza ricevere dati della carta. Consulta l’<a href="https://www.apple.com/legal/privacy/">Informativa sulla privacy di Apple</a>. Se ci contatti, utilizziamo indirizzo email e messaggio per rispondere e li conserviamo solo per il tempo necessario all’assistenza e agli obblighi applicabili. Per accesso, rettifica o cancellazione scrivi all’indirizzo indicato sopra. Per dati trattati autonomamente da terzi puoi anche usare i contatti nelle rispettive informative sulla privacy.</p></div>
+<div class="translation" lang="id"><h2>Kebijakan privasi</h2><small>Diperbarui 12 Desember 2026</small>
+<p>Kebijakan ini berlaku untuk Tidepost di iPhone. Akun game tidak diperlukan. Game tidak meminta akses ke kamera, mikrofon, kontak, atau lokasi presisi.</p>
+<h3>Data di perangkat</h3>
+<p>Skor, progres, catatan harian, jumlah petunjuk, tampilan perahu, dan pengaturan disimpan di perangkat. Pengembang tidak mengelola penyimpanan cloud atau papan peringkat. Hapus aplikasi beserta datanya untuk menghapus catatan lokal. Cadangan sistem kamu kelola sendiri.</p>
+<h3>Iklan dan pilihanmu</h3>
+<p>Menonton iklan bersifat opsional. Tanpa pas, saat membuka “Dermaga” atau layar isi ulang petunjuk kamu mungkin melihat formulir persetujuan Google. Game menyiapkan iklan berhadiah jika diizinkan dan hanya memutarnya jika kamu memilihnya. Game meminta iklan yang tidak dipersonalisasi serta menonaktifkan ID pihak pertama penayang dan pengumpulan otomatis perkiraan lokasi pada SDK iklan. Setelah pas terkonfirmasi, game tidak memuat iklan baru.</p>
+<p>Google Mobile Ads, User Messaging Platform dan partner iklan terkait dapat memproses alamat IP dan perkiraan lokasi dari IP tersebut, ID perangkat, tayangan dan interaksi iklan, kinerja, pilihan persetujuan, serta laporan error aplikasi. Data ini digunakan untuk menayangkan dan mengukur iklan, mendiagnosis masalah, dan mencegah traffic tidak valid, termasuk pada iklan yang tidak dipersonalisasi. Jika tersedia, ubah pilihan di “Setelan → Opsi privasi iklan”. Lihat <a href="https://policies.google.com/technologies/partner-sites?hl=id">Cara Google memakai data aplikasi partner</a> dan <a href="https://policies.google.com/privacy?hl=id">Penyimpanan dan pengelolaan data</a>.</p>
+<h3>Pembelian dan bantuan</h3>
+<p>Apple menangani pembayaran. Game memverifikasi transaksi dan hak akses melalui StoreKit tanpa menerima detail kartu. Lihat <a href="https://www.apple.com/legal/privacy/">Kebijakan privasi Apple</a>. Jika kamu menghubungi kami, alamat email dan pesanmu digunakan untuk menanggapi dan hanya disimpan selama diperlukan untuk bantuan serta kewajiban yang berlaku. Untuk akses, koreksi, atau penghapusan, gunakan email di atas. Untuk data yang diproses secara mandiri oleh pihak ketiga, kamu juga bisa memakai kontak di kebijakan privasi mereka.</p></div>
+<div class="translation" lang="ru"><h2>Политика конфиденциальности</h2><small>Обновлено 12 декабря 2026 г.</small>
+<p>Эта политика относится к игре Tidepost для iPhone. Игровой аккаунт не нужен. Игра не запрашивает доступ к камере, микрофону, контактам или точному местоположению.</p>
+<h3>Данные на устройстве</h3>
+<p>Очки, прогресс, ежедневные результаты, остаток подсказок, вид лодки и настройки сохраняются на устройстве. Разработчик не ведёт облачных сохранений или рейтингов игроков. Чтобы убрать локальные записи, удалите приложение вместе с данными. Резервными копиями системы вы управляете отдельно.</p>
+<h3>Реклама и ваш выбор</h3>
+<p>Просмотр рекламы добровольный. Если нет пропуска, при открытии экрана «Пристань» или окна пополнения подсказок может появиться форма согласия Google. При наличии разрешения игра подготовит рекламу с наградой и запустит её только по вашему выбору. Игра запрашивает неперсонализированную рекламу и отключает собственный идентификатор издателя и автоматический сбор примерного местоположения в рекламном SDK. После подтверждения пропуска новая реклама не загружается.</p>
+<p>Google Mobile Ads, User Messaging Platform и соответствующие рекламные партнёры могут обрабатывать IP-адрес и определённое по нему примерное местоположение, идентификаторы устройства, показы рекламы и взаимодействие с ней, данные о производительности, выбранные варианты согласия и отчёты о сбоях. Это нужно для показа и оценки рекламы, диагностики и предотвращения недействительного трафика, в том числе при неперсонализированной рекламе. Если доступно, измените выбор в разделе «Настройки → Настройки приватности рекламы». Подробнее в разделах «<a href="https://policies.google.com/technologies/partner-sites?hl=ru">Как Google использует данные приложений партнёров</a>» и «<a href="https://policies.google.com/privacy?hl=ru">Хранение данных и управление ими</a>».</p>
+<h3>Покупки и поддержка</h3>
+<p>Оплату обрабатывает Apple. Игра проверяет транзакции и права через StoreKit, не получая данные карты. См. «<a href="https://www.apple.com/legal/privacy/">Политика конфиденциальности Apple</a>». Для ответа мы используем адрес электронной почты и текст обращения. Они хранятся лишь на срок, необходимый для поддержки и выполнения применимых обязательств. Для доступа, исправления или удаления напишите на адрес выше. Если третьи лица обрабатывают данные независимо, можно также использовать контакты из их политик конфиденциальности.</p></div>
+<div class="translation" lang="vi"><h2>Chính sách quyền riêng tư</h2><small>Cập nhật ngày 12 tháng 12 năm 2026</small>
+<p>Chính sách này áp dụng cho Tidepost trên iPhone. Không cần tài khoản trò chơi. Chúng tôi không yêu cầu truy cập camera, micrô, danh bạ hoặc vị trí chính xác.</p>
+<h3>Dữ liệu trên thiết bị</h3>
+<p>Điểm số, tiến độ, kết quả hằng ngày, số gợi ý, diện mạo thuyền và cài đặt được lưu trên thiết bị. Nhà phát triển không quản lý bản lưu đám mây hay bảng xếp hạng. Xóa ứng dụng và dữ liệu để xóa bản ghi cục bộ. Bạn tự quản lý bản sao lưu hệ thống.</p>
+<h3>Quảng cáo và lựa chọn</h3>
+<p>Bạn tự quyết định có xem quảng cáo hay không. Nếu chưa có vé, khi mở “Bến tàu” hoặc màn hình bổ sung gợi ý, bạn có thể thấy biểu mẫu đồng ý của Google. Trò chơi chỉ chuẩn bị quảng cáo có thưởng khi được phép và chỉ phát khi bạn chọn. Trò chơi yêu cầu quảng cáo không cá nhân hóa, tắt mã nhận dạng bên thứ nhất của nhà xuất bản và tính năng tự động thu thập vị trí gần đúng trong SDK quảng cáo. Khi xác nhận vé, trò chơi ngừng tải quảng cáo mới.</p>
+<p>Google Mobile Ads, User Messaging Platform và các đối tác quảng cáo liên quan có thể xử lý địa chỉ IP và vị trí gần đúng suy ra từ IP, mã nhận dạng thiết bị, lượt hiển thị và tương tác quảng cáo, hiệu suất, lựa chọn đồng ý và báo cáo sự cố. Dữ liệu phục vụ việc phân phối và đo lường quảng cáo, chẩn đoán lỗi và ngăn lưu lượng truy cập không hợp lệ, kể cả với quảng cáo không cá nhân hóa. Nếu có, hãy đổi lựa chọn ở “Cài đặt → Quyền riêng tư quảng cáo”. Xem <a href="https://policies.google.com/technologies/partner-sites?hl=vi">Cách Google dùng dữ liệu từ ứng dụng đối tác</a> và <a href="https://policies.google.com/privacy?hl=vi">Lưu giữ và quản lý dữ liệu</a>.</p>
+<h3>Mua hàng và hỗ trợ</h3>
+<p>Apple xử lý thanh toán. Trò chơi dùng StoreKit để xác minh giao dịch và quyền lợi mà không nhận thông tin thẻ. Xem <a href="https://www.apple.com/legal/privacy/">Chính sách quyền riêng tư của Apple</a>. Khi bạn liên hệ, chúng tôi dùng địa chỉ email và nội dung thư để phản hồi, chỉ lưu trong thời gian cần thiết để hỗ trợ và thực hiện nghĩa vụ áp dụng. Để yêu cầu truy cập, sửa hoặc xóa dữ liệu, hãy gửi thư đến địa chỉ trên. Với dữ liệu do bên thứ ba xử lý độc lập, bạn cũng có thể liên hệ theo chính sách quyền riêng tư của họ.</p></div>
+<div class="translation" lang="tr"><h2>Gizlilik politikası</h2><small>12 Aralık 2026 tarihinde güncellendi</small>
+<p>Bu politika Tidepost oyununun iPhone sürümü için geçerlidir. Oyun hesabı gerekmez. Kamera, mikrofon, kişiler veya kesin konuma erişim istemeyiz.</p>
+<h3>Cihazdaki veriler</h3>
+<p>Puanlar, ilerleme, günlük kayıtlar, ipucu sayısı, tekne görünümü ve ayarlar cihazında saklanır. Geliştirici bulut kaydı veya oyuncu sıralaması tutmaz. Yerel kayıtları silmek için uygulamayı verileriyle sil. Sistem yedeklerini ayrıca sen yönetirsin.</p>
+<h3>Reklamlar ve seçimlerin</h3>
+<p>Reklam izlemek isteğe bağlıdır. Kartın yoksa “İskele” veya ipucu yenileme ekranını açtığında Google’ın izin formu görünebilir. Oyun izin verildiğinde ödüllü reklam hazırlar ve yalnızca sen seçersen oynatır. Kişiselleştirilmemiş reklam ister, reklam SDK’sında yayıncının birinci taraf kimliğini ve yaklaşık konumun otomatik toplanmasını devre dışı bırakır. Kart doğrulanınca yeni reklam yüklemez.</p>
+<p>Google Mobile Ads, User Messaging Platform ve ilgili reklam iş ortakları IP adresini ve bundan çıkarılan yaklaşık konumu, cihaz tanımlayıcılarını, reklam gösterim ve etkileşimlerini, performansı, izin tercihlerini ve kilitlenme raporlarını işleyebilir. Bunlar reklam sunumu ve ölçümü, sorun teşhisi ve geçersiz trafiği önlemek için kullanılır. Kişiselleştirilmemiş reklamlarda da bu işlemler yapılabilir. Varsa tercihlerini “Ayarlar → Reklam gizliliği seçenekleri” bölümünden değiştir. Ayrıntılar için <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google’ın iş ortağı uygulamalarındaki verileri kullanması</a> ve <a href="https://policies.google.com/privacy?hl=tr">Verilerin saklanması ve yönetimi</a> sayfalarına bak.</p>
+<h3>Satın alma ve destek</h3>
+<p>Ödemeleri Apple işler. Oyun kart bilgilerini almadan StoreKit ile işlemleri ve hakları doğrular. <a href="https://www.apple.com/legal/privacy/">Apple gizlilik politikası</a> belgesine bak. Destek istediğinde e-posta adresini ve mesajını yanıt vermek için kullanır, yalnızca destek ve geçerli yükümlülükler için gerekli süre boyunca saklarız. Erişim, düzeltme veya silme taleplerini yukarıdaki adrese gönder. Üçüncü tarafların bağımsız işlediği veriler için kendi gizlilik politikalarındaki iletişim kanallarını da kullanabilirsin.</p></div>
 </section>
 </main>
 <footer><a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a></footer>

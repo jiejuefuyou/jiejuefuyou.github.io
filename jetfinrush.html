@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>疾浪飞驰 · 支持与隐私说明</title>
+<script>
+(() => {
+  const titles = {"zh-Hans": "疾浪飞驰 · 支持与隐私说明", "ja": "Jetfin Rush · サポートとプライバシー", "en": "Jetfin Rush · Support and privacy", "zh-Hant": "疾浪飛馳 · 遊戲支援 · 隱私權政策", "ko": "Jetfin Rush · 게임 지원 · 개인정보 처리방침", "es": "Jetfin Rush · Ayuda del juego · Política de privacidad", "fr": "Jetfin Rush · Aide du jeu · Politique de confidentialité", "de": "Jetfin Rush · Spielhilfe · Datenschutz", "pt-BR": "Jetfin Rush · Suporte ao jogo · Política de privacidade", "it": "Jetfin Rush · Assistenza per il gioco · Informativa sulla privacy", "id": "Jetfin Rush · Bantuan game · Kebijakan privasi", "ru": "Jetfin Rush · Помощь по игре · Политика конфиденциальности", "vi": "Jetfin Rush · Hỗ trợ trò chơi · Chính sách quyền riêng tư", "tr": "Jetfin Rush · Oyun desteği · Gizlilik politikası"};
+  function match(value) {
+    if (!value) return;
+    let tag;
+    try { tag = new Intl.Locale(value.replace(/_/g, "-")); }
+    catch { return; }
+    if (tag.language === "zh") {
+      if (tag.script === "Hans") return "zh-Hans";
+      return tag.script === "Hant" || ["TW","HK","MO"].includes(tag.region) ? "zh-Hant" : "zh-Hans";
+    }
+    if (tag.language === "pt") return "pt-BR";
+    if (Object.prototype.hasOwnProperty.call(titles, tag.language)) return tag.language;
+  }
+  const preference = match(new URLSearchParams(location.search).get("lang"));
+  const browsers = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const language = preference || browsers.map(match).find(Boolean) || "en";
+  document.documentElement.lang = language;
+  document.documentElement.dataset.localized = "true";
+  document.title = titles[language];
+})();
+</script>
+<style>
+:root{--paper:#f3f9fe;--ink:#112d50;--link:#005c88;--a:#041837;--b:#005477;--gold:#67ffde;font:100%/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+main,.wrap,footer{max-width:49rem;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,2.75rem)}
+header{color:white;background:radial-gradient(ellipse at 88% 15%,#ffffff16,transparent 55%),linear-gradient(127deg,var(--a),var(--b));padding-block:1.3rem 2rem}
+.top,.brand,nav,.languages{display:flex;flex-wrap:wrap;align-items:center}
+.top{justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.brand{font-size:.82rem;letter-spacing:.13em;font-weight:700;gap:.8rem;color:var(--gold)}
+svg{width:2.6rem;height:2.6rem}
+.languages{gap:.2rem .1rem;font-size:.9rem;max-width:100%}
+.languages a{padding:.42rem .64rem;text-decoration:none;border-radius:.5rem;color:white}
+.languages a:hover,.languages a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
+.languages a[aria-current]{background:var(--gold);color:var(--ink);font-weight:700}
+nav{gap:.65rem 1.25rem}
+a{text-underline-offset:.24em;text-decoration-thickness:1px;color:var(--link)}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:.22rem}
+header a{color:var(--gold)}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1,h2{font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif}
+h1{font-size:clamp(2.2rem,7.5vw,3.4rem);margin:0}
+header p{font-size:1.07rem;margin:.5rem 0 1.45rem}
+section{padding-block:clamp(1.8rem,5vw,3rem)}
+section+section,footer{border-top:1px solid #163f492b}
+h2{margin:0;font-size:1.8rem}
+h3{margin:1.8rem 0 .5rem;font-size:1.14rem}
+p{margin:.5rem 0 0}
+p+p{margin-top:1.05rem}
+small{display:block;color:#45626a;margin:.5rem 0 1.2rem}
+footer{padding-block:1.35rem 2rem;font-size:.95rem}
+html[data-localized][lang="zh-Hans"] .translation:not([lang="zh-Hans"]),
+html[data-localized][lang="ja"] .translation:not([lang="ja"]),
+html[data-localized][lang="en"] .translation:not([lang="en"]),
+html[data-localized][lang="zh-Hant"] .translation:not([lang="zh-Hant"]),
+html[data-localized][lang="ko"] .translation:not([lang="ko"]),
+html[data-localized][lang="es"] .translation:not([lang="es"]),
+html[data-localized][lang="fr"] .translation:not([lang="fr"]),
+html[data-localized][lang="de"] .translation:not([lang="de"]),
+html[data-localized][lang="pt-BR"] .translation:not([lang="pt-BR"]),
+html[data-localized][lang="it"] .translation:not([lang="it"]),
+html[data-localized][lang="id"] .translation:not([lang="id"]),
+html[data-localized][lang="ru"] .translation:not([lang="ru"]),
+html[data-localized][lang="vi"] .translation:not([lang="vi"]),
+html[data-localized][lang="tr"] .translation:not([lang="tr"]){display:none}
+html:not([data-localized]) .translation+.translation{margin-top:2rem}
+html:not([data-localized]) .languages{display:none}
+@media print{header,header a,.brand{background:white;color:var(--ink)}.languages,nav{display:none}section{padding-block:1rem}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 48 52 9 39 46 29 35 8 48ZM29 35 52 9M4 55Q12 49 20 55T36 55T52 55T60 55M8 27h12M15 19h11"/></svg>JETFIN RUSH · iPhone</div>
+<div class="languages" role="group" aria-label="语言 · 言語 · Language">
+<a href="?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+<a href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
+<a href="?lang=en" lang="en" hreflang="en">English</a>
+<a href="?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="?lang=ko" lang="ko" hreflang="ko">한국어</a>
+<a href="?lang=es" lang="es" hreflang="es">Español</a>
+<a href="?lang=fr" lang="fr" hreflang="fr">Français</a>
+<a href="?lang=de" lang="de" hreflang="de">Deutsch</a>
+<a href="?lang=pt-BR" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<a href="?lang=it" lang="it" hreflang="it">Italiano</a>
+<a href="?lang=id" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="?lang=ru" lang="ru" hreflang="ru">Русский</a>
+<a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a>
+<a href="?lang=tr" lang="tr" hreflang="tr">Türkçe</a>
+</div>
+</div>
+<div class="translation" lang="zh-Hans"><h1>疾浪飞驰</h1><p>穿过光环，乘浪冲线。</p><nav><a href="#support">游戏支持</a><a href="#privacy">隐私政策</a><a href="mailto:jiejuefuyou@gmail.com">联系开发者</a></nav></div>
+<div class="translation" lang="ja"><h1>Jetfin Rush</h1><p>リングをくぐって波を駆け抜けよう。</p><nav><a href="#support">ゲームサポート</a><a href="#privacy">プライバシーポリシー</a><a href="mailto:jiejuefuyou@gmail.com">お問い合わせ</a></nav></div>
+<div class="translation" lang="en"><h1>Jetfin Rush</h1><p>Thread the rings and race the waves.</p><nav><a href="#support">Game support</a><a href="#privacy">Privacy policy</a><a href="mailto:jiejuefuyou@gmail.com">Contact the developer</a></nav></div>
+<div class="translation" lang="zh-Hant"><h1>疾浪飛馳</h1><p>穿越光環，乘浪衝線。</p><nav><a href="#support">遊戲支援</a><a href="#privacy">隱私權政策</a><a href="mailto:jiejuefuyou@gmail.com">聯絡開發者</a></nav></div>
+<div class="translation" lang="ko"><h1>Jetfin Rush</h1><p>링을 통과하며 파도를 가르세요.</p><nav><a href="#support">게임 지원</a><a href="#privacy">개인정보 처리방침</a><a href="mailto:jiejuefuyou@gmail.com">개발자에게 문의</a></nav></div>
+<div class="translation" lang="es"><h1>Jetfin Rush</h1><p>Atraviesa los aros y surca las olas.</p><nav><a href="#support">Ayuda del juego</a><a href="#privacy">Política de privacidad</a><a href="mailto:jiejuefuyou@gmail.com">Contactar con el desarrollador</a></nav></div>
+<div class="translation" lang="fr"><h1>Jetfin Rush</h1><p>Traversez les anneaux et filez sur les vagues.</p><nav><a href="#support">Aide du jeu</a><a href="#privacy">Politique de confidentialité</a><a href="mailto:jiejuefuyou@gmail.com">Contacter le développeur</a></nav></div>
+<div class="translation" lang="de"><h1>Jetfin Rush</h1><p>Fahre durch die Ringe über die Wellen.</p><nav><a href="#support">Spielhilfe</a><a href="#privacy">Datenschutz</a><a href="mailto:jiejuefuyou@gmail.com">Entwickler kontaktieren</a></nav></div>
+<div class="translation" lang="pt-BR"><h1>Jetfin Rush</h1><p>Passe pelos aros e corte as ondas.</p><nav><a href="#support">Suporte ao jogo</a><a href="#privacy">Política de privacidade</a><a href="mailto:jiejuefuyou@gmail.com">Fale com o desenvolvedor</a></nav></div>
+<div class="translation" lang="it"><h1>Jetfin Rush</h1><p>Attraversa gli anelli e cavalca le onde.</p><nav><a href="#support">Assistenza per il gioco</a><a href="#privacy">Informativa sulla privacy</a><a href="mailto:jiejuefuyou@gmail.com">Contatta lo sviluppatore</a></nav></div>
+<div class="translation" lang="id"><h1>Jetfin Rush</h1><p>Lewati cincin dan terjang ombak.</p><nav><a href="#support">Bantuan game</a><a href="#privacy">Kebijakan privasi</a><a href="mailto:jiejuefuyou@gmail.com">Hubungi pengembang</a></nav></div>
+<div class="translation" lang="ru"><h1>Jetfin Rush</h1><p>Мчитесь по волнам сквозь кольца.</p><nav><a href="#support">Помощь по игре</a><a href="#privacy">Политика конфиденциальности</a><a href="mailto:jiejuefuyou@gmail.com">Написать разработчику</a></nav></div>
+<div class="translation" lang="vi"><h1>Jetfin Rush</h1><p>Lướt trên sóng và xuyên qua những chiếc vòng.</p><nav><a href="#support">Hỗ trợ trò chơi</a><a href="#privacy">Chính sách quyền riêng tư</a><a href="mailto:jiejuefuyou@gmail.com">Liên hệ nhà phát triển</a></nav></div>
+<div class="translation" lang="tr"><h1>Jetfin Rush</h1><p>Halkalardan geç, dalgaları aş.</p><nav><a href="#support">Oyun desteği</a><a href="#privacy">Gizlilik politikası</a><a href="mailto:jiejuefuyou@gmail.com">Geliştiriciye ulaş</a></nav></div>
+</div></header>
+<main>
+<section id="support">
+<div class="translation" lang="zh-Hans"><h2>游戏支持</h2>
+<h3>怎样换道和拿星星？</h3>
+<p>轻点屏幕左侧或右侧，也可以左右滑动换道。穿过光环，避开红色障碍物。青色光环能加速。6 个杯赛共 60 场，另有每日赛。完赛得 1 星，收集至少 60% 的光环得 2 星，全部收集得 3 星。集齐 15 颗星可解锁薄荷色的「碧湾」涂装。</p>
+<h3>练习会消耗护盾吗？</h3>
+<p>练习速度较慢，护盾无限，不计星，也不刷新纪录。比赛无需看广告。自愿看完激励广告，奖励确认并关闭广告后，下一场多 1 层护盾，不能叠加。没有网络或广告时仍能玩。</p>
+<h3>如何恢复竞速通行证？</h3>
+<p>竞速通行证为一次性非消耗型购买。买断后永久解锁金色涂装，每场开局多 1 层护盾，停用广告。请登录原购买所用的 Apple 账户，联网后进入「船库」，选择「恢复购买」。这不会同步其他设备上的进度。已退款或撤销的购买不能恢复。可通过 <a href="https://reportaproblem.apple.com/">Apple 处理购买问题</a>。</p>
+<h3>遇到其他问题</h3>
+<p>请发邮件至 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，注明设备型号、iOS 版本、比赛场次和问题出现前的操作。请勿发送密码、验证码或付款资料。</p></div>
+<div class="translation" lang="ja"><h2>ゲームサポート</h2>
+<h3>レーンの移動方法と星の獲得条件は？</h3>
+<p>画面の左右をタップするか、横にスワイプしてレーンを移動します。赤い障害物を避けてリングをくぐりましょう。水色のリングで加速します。6カップ全60レースのほかにデイリーレースがあります。完走で星1つ、リングを60%以上集めると星2つ、すべて集めると星3つです。星15個でミント色の「ラグーン」塗装が使えます。</p>
+<h3>練習とシールドの追加について</h3>
+<p>練習では低速でシールドが無制限になり、星の獲得や記録の更新はできません。希望する場合はリワード広告を最後まで視聴してください。報酬が確認され、広告を閉じると次のレースでシールドが1つ増えます。重ねて獲得することはできません。広告や通信が利用できなくても遊べます。</p>
+<h3>レースパスを復元するには？</h3>
+<p>レースパスは買い切り商品です。ゴールド塗装が永久に使え、毎レース開始時にシールドが1つ増え、広告が停止します。購入時と同じApple Accountでサインインし、インターネットに接続して「ガレージ」から「購入を復元」を選択してください。ほかの端末の進行状況や、返金済みまたは取り消された購入は復元できません。お支払いについては<a href="https://reportaproblem.apple.com/">Appleの窓口</a>をご利用ください。</p>
+<h3>その他のお問い合わせ</h3>
+<p>端末の機種、iOSのバージョン、レース番号、問題が起こる直前の操作を添えて、<a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> にご連絡ください。パスワード、認証コード、お支払い情報は送らないでください。</p></div>
+<div class="translation" lang="en"><h2>Game support</h2>
+<h3>How do I steer and earn stars?</h3>
+<p>Tap left or right or swipe sideways to change lanes. Collect rings, dodge red barriers and use cyan rings to speed up. There are 60 races in 6 cups and a daily race. Finish for one star, collect at least 60% of the rings for two, or collect them all for three. Earn 15 stars to unlock mint-green Lagoon paint.</p>
+<h3>Can I practice or get an extra shield?</h3>
+<p>Practice is slower, with unlimited shields and no stars or records. Ads are optional. If you finish a rewarded ad and close it, a confirmed reward adds one shield to your next race. This bonus doesn’t stack. You can play offline or when ads are unavailable.</p>
+<h3>How do I restore the Race Pass?</h3>
+<p>The Race Pass is a one-time, non-consumable purchase. It permanently unlocks gold paint, adds one shield at the start of every race and stops ads. Sign in with the Apple Account you used to buy it. Connect to the internet, open Garage and choose Restore purchases. This won’t restore progress from another device or refunded or revoked purchases. For billing issues, <a href="https://reportaproblem.apple.com/">contact Apple</a>.</p>
+<h3>Need more help?</h3>
+<p>Email <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> with your device model, iOS version, race number and what you did just before the issue. Please leave out passwords, verification codes and payment details.</p></div>
+<div class="translation" lang="zh-Hant"><h2>遊戲支援</h2>
+<h3>怎麼換道、拿星星？</h3>
+<p>輕點螢幕左右兩側或左右滑動換道，穿過光環、閃避紅色障礙物。青色光環可加速。6 個盃賽共 60 場，另有「每日賽」。完賽得 1 星，收集至少 60% 的光環得 2 星，全收集得 3 星。15 星解鎖薄荷色的「碧灣」塗裝。</p>
+<h3>如何練習和增加護盾？</h3>
+<p>練習速度較慢、護盾無限，不計星也不記錄成績。比賽不必看廣告。自願看完獎勵廣告，確認獎勵並關閉後，下一場多 1 層護盾，不可累加。沒有網路或廣告也能玩。</p>
+<h3>如何回復競速通行證？</h3>
+<p>競速通行證 是一次買斷的非消耗型項目，永久解鎖金色塗裝，每場開局多 1 層護盾。請連上網路，用購買時的 Apple 帳號登入，前往「船庫 → 回復購買項目」。確認後便會停用廣告。這不會同步其他裝置的進度。已退款或撤銷的購買無法回復。帳款問題請<a href="https://reportaproblem.apple.com/">聯絡 Apple</a>。</p>
+<h3>還有其他問題嗎？</h3>
+<p>請來信 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，提供裝置型號、iOS 版本、關卡或場次及問題發生前的操作。請勿提供密碼、驗證碼或付款資料。</p></div>
+<div class="translation" lang="ko"><h2>게임 지원</h2>
+<h3>레인 이동과 별 획득 방법은?</h3>
+<p>화면 왼쪽이나 오른쪽을 탭하거나 좌우로 밀어 레인을 바꾸세요. 빨간 장애물을 피하고 링을 통과하세요. 하늘색 링은 속도를 높입니다. 컵 6개에 레이스 60개가 있고 ‘일일 레이스’도 있습니다. 완주하면 별 1개, 링 60% 이상은 2개, 모두 모으면 3개를 받습니다. 별 15개로 민트색 ‘라군’ 도색이 열립니다.</p>
+<h3>연습과 추가 보호막은?</h3>
+<p>연습은 저속이며 보호막이 무제한입니다. 별과 기록은 남지 않습니다. 선택한 광고를 끝까지 보고 보상이 확인된 뒤 닫으면 다음 레이스에 보호막 1개를 추가로 받습니다. 중복되지 않습니다. 광고나 인터넷 없이도 플레이할 수 있습니다.</p>
+<h3>Race Pass 복원 방법</h3>
+<p>Race Pass 상품은 한 번만 구매하는 비소모품입니다. 골드 도색을 영구 소장하고 매 레이스 시작 시 보호막 1개를 더 받습니다. 인터넷에 연결해 구매에 사용한 Apple 계정으로 로그인한 뒤 ‘차고 → 구매 복원’을 선택하세요. 구매가 확인되면 새 광고를 불러오지 않습니다. 다른 기기의 진행 상황은 복원되지 않으며 환불 또는 취소된 구매는 복원할 수 없습니다. 결제 문제는 <a href="https://reportaproblem.apple.com/">Apple 지원</a>에서 문의하세요.</p>
+<h3>도움이 더 필요하신가요?</h3>
+<p>기기 모델, iOS 버전, 스테이지나 레이스 번호, 문제 직전의 조작을 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> 주소로 보내 주세요. 비밀번호, 인증 코드, 결제 정보는 보내지 마세요.</p></div>
+<div class="translation" lang="es"><h2>Ayuda del juego</h2>
+<h3>¿Cómo consigo estrellas?</h3>
+<p>Toca a izquierda o derecha o desliza hacia un lado para cambiar de carril. Recoge aros, evita barreras rojas y acelera con los aros turquesa. Hay 60 carreras en 6 copas y una carrera diaria. Acabar da una estrella, recoger al menos el 60 % de los aros da dos y recogerlos todos da tres. Con 15 estrellas desbloqueas la pintura menta «Laguna».</p>
+<h3>¿Cómo practico y consigo un escudo extra?</h3>
+<p>La práctica es más lenta, con escudos ilimitados y sin estrellas ni récords. Si quieres, ve el anuncio completo y ciérralo. Al confirmarse la recompensa, tendrás un escudo más en la próxima carrera. No se acumula. Puedes jugar sin anuncios ni conexión.</p>
+<h3>¿Cómo restauro el pase?</h3>
+<p>«Race Pass» es una compra única no consumible. Desbloquea para siempre la pintura dorada y un escudo extra al empezar cada carrera. Conéctate a internet e inicia sesión con la cuenta de Apple de la compra. Ve a «Garaje → Restaurar compras». Al confirmar el pase se dejan de cargar anuncios. No se recupera el progreso de otros dispositivos ni las compras reembolsadas o revocadas. Para problemas de facturación, <a href="https://reportaproblem.apple.com/">contacta con Apple</a>.</p>
+<h3>¿Necesitas más ayuda?</h3>
+<p>Escribe a <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> con el modelo de dispositivo, la versión de iOS, el nivel o la carrera y lo que hiciste antes del problema. No envíes contraseñas, códigos de verificación ni datos de pago.</p></div>
+<div class="translation" lang="fr"><h2>Aide du jeu</h2>
+<h3>Comment gagner des étoiles ?</h3>
+<p>Touchez à gauche ou à droite ou balayez latéralement pour changer de voie. Traversez les anneaux, évitez les barrières rouges et accélérez avec les anneaux turquoise. Il y a 60 courses en 6 coupes et une course quotidienne. Une étoile à l’arrivée, deux avec au moins 60 % des anneaux et trois avec tous les anneaux. Avec 15 étoiles, la peinture menthe « Lagon » se débloque.</p>
+<h3>Comment s’entraîner et obtenir un bouclier ?</h3>
+<p>En mode Essai, la vitesse est réduite et les boucliers illimités, sans étoiles ni records. Vous pouvez regarder toute une pub et la fermer. Après confirmation, vous obtenez un bouclier de plus pour la prochaine course, sans cumul. Vous pouvez jouer sans pub et hors ligne.</p>
+<h3>Comment restaurer le pass ?</h3>
+<p>« Race Pass » est un achat unique non consommable. Il donne à vie la peinture dorée et un bouclier de plus au départ de chaque course. Connectez-vous à Internet et utilisez le compte Apple de l’achat. Ouvrez « Garage → Restaurer les achats ». Une fois le pass confirmé, le chargement des pubs cesse. La progression sur un autre appareil et les achats remboursés ou révoqués ne sont pas restaurés. Pour la facturation, <a href="https://reportaproblem.apple.com/">contactez Apple</a>.</p>
+<h3>Besoin d’aide ?</h3>
+<p>Écrivez à <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> en indiquant le modèle de votre appareil, la version d’iOS, le niveau ou la course et vos actions juste avant le problème. N’envoyez ni mot de passe, ni code de vérification, ni données de paiement.</p></div>
+<div class="translation" lang="de"><h2>Spielhilfe</h2>
+<h3>Wie bekomme ich Sterne?</h3>
+<p>Tippe links oder rechts oder wische seitwärts, um die Spur zu wechseln. Sammle Ringe, weiche roten Hindernissen aus und beschleunige mit türkisen Ringen. Es gibt 60 Rennen in 6 Pokalen und ein Tagesrennen. Ein Stern fürs Ziel, zwei ab 60 % der Ringe und drei für alle. 15 Sterne schalten den mintgrünen Lack „Lagune“ frei.</p>
+<h3>Wie trainiere ich und erhalte einen Schild?</h3>
+<p>Im Training fährst du langsamer mit unbegrenzt vielen Schilden, ohne Sterne und Rekorde. Optional kannst du eine Anzeige ganz ansehen und schließen. Nach Bestätigung bekommst du nur im nächsten Rennen einen zusätzlichen Schild. Der Bonus ist nicht stapelbar. Das Spiel läuft offline und ohne Werbung.</p>
+<h3>Wie stelle ich den Pass wieder her?</h3>
+<p>„Race Pass“ ist ein einmaliger, nicht verbrauchbarer Kauf. Er schaltet dauerhaft Goldlack und einen zusätzlichen Schild zu Beginn jedes Rennens frei. Verbinde dich mit dem Internet, melde dich mit dem Apple Account des Kaufs an und wähle „Garage → Käufe wiederherstellen“. Nach Bestätigung lädt das Spiel keine Werbung mehr. Fortschritte anderer Geräte sowie erstattete oder widerrufene Käufe lassen sich so nicht wiederherstellen. Bei Abrechnungsfragen hilft der <a href="https://reportaproblem.apple.com/">Apple Support</a>.</p>
+<h3>Weitere Fragen?</h3>
+<p>Schreibe an <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>. Nenne Gerätemodell, iOS-Version, Level oder Rennen und deine letzten Schritte vor dem Problem. Sende keine Passwörter, Bestätigungscodes oder Zahlungsdaten.</p></div>
+<div class="translation" lang="pt-BR"><h2>Suporte ao jogo</h2>
+<h3>Como ganhar estrelas?</h3>
+<p>Toque à esquerda ou direita ou deslize para os lados para mudar de faixa. Pegue os aros e evite as barreiras vermelhas. Os aros turquesa aceleram você. Há 60 corridas em 6 copas e uma corrida diária. Complete a prova para uma estrela, colete ao menos 60% dos aros para duas ou todos para três. Com 15 estrelas, libere a pintura menta “Lagoa”.</p>
+<h3>Como treinar e ganhar um escudo?</h3>
+<p>No treino, a velocidade é menor e os escudos são ilimitados, sem estrelas ou recordes. Se quiser, assista ao anúncio até o fim e feche-o. Após a confirmação, ganhe um escudo extra na próxima corrida. O bônus não se acumula. Dá para jogar sem internet e sem anúncios.</p>
+<h3>Como restaurar o passe?</h3>
+<p>“Race Pass” é uma compra única não consumível. Libera para sempre pintura dourada e um escudo extra no início de cada corrida. Conecte-se à internet, entre com a Conta Apple usada na compra e selecione “Garagem → Restaurar compras”. Após a confirmação, o jogo para de carregar anúncios. Isso não recupera o progresso de outro aparelho nem compras reembolsadas ou revogadas. Para questões de cobrança, <a href="https://reportaproblem.apple.com/">fale com a Apple</a>.</p>
+<h3>Precisa de mais ajuda?</h3>
+<p>Escreva para <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> com o modelo do aparelho, a versão do iOS, a fase ou corrida e o que fez antes do problema. Não envie senhas, códigos de verificação ou dados de pagamento.</p></div>
+<div class="translation" lang="it"><h2>Assistenza per il gioco</h2>
+<h3>Come ottengo le stelle?</h3>
+<p>Tocca a sinistra o a destra o scorri di lato per cambiare corsia. Attraversa gli anelli, evita le barriere rosse e accelera con gli anelli turchesi. Ci sono 60 gare in 6 coppe e una gara al giorno. Una stella al traguardo, due con almeno il 60% degli anelli e tre con tutti. Con 15 stelle sblocchi la vernice menta «Laguna».</p>
+<h3>Come mi alleno e ottengo uno scudo?</h3>
+<p>Nelle prove vai più piano e hai scudi illimitati, senza stelle o record. Se vuoi, guarda tutto lo spot e chiudilo. Dopo la conferma ottieni uno scudo extra nella prossima gara. Il bonus non si accumula. Puoi giocare offline e senza spot.</p>
+<h3>Come ripristino il pass?</h3>
+<p>«Race Pass» è un acquisto unico non consumabile. Sblocca per sempre la vernice dorata e uno scudo extra alla partenza di ogni gara. Collegati a internet, accedi con l’Apple Account usato per l’acquisto e scegli «Garage → Ripristina acquisti». Dopo la conferma il gioco non carica più pubblicità. Non si recuperano progressi di altri dispositivi né acquisti rimborsati o revocati. Per problemi di fatturazione, <a href="https://reportaproblem.apple.com/">contatta Apple</a>.</p>
+<h3>Serve altro aiuto?</h3>
+<p>Scrivi a <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> indicando modello del dispositivo, versione di iOS, livello o gara e azioni subito precedenti al problema. Non inviare password, codici di verifica o dati di pagamento.</p></div>
+<div class="translation" lang="id"><h2>Bantuan game</h2>
+<h3>Bagaimana cara meraih bintang?</h3>
+<p>Ketuk kiri atau kanan atau geser ke samping untuk berpindah jalur. Ambil cincin dan hindari penghalang merah. Cincin biru muda mempercepat perahu. Ada 60 balapan dalam 6 piala serta balapan harian. Finis memberi satu bintang, minimal 60% cincin memberi dua, dan semua cincin memberi tiga. Dengan 15 bintang, cat hijau mint “Laguna” terbuka.</p>
+<h3>Bagaimana cara latihan dan mendapat perisai?</h3>
+<p>Saat latihan, kecepatan lebih rendah dan perisai tak terbatas, tanpa bintang atau rekor. Jika mau, tonton iklan sampai selesai lalu tutup. Setelah hadiah dikonfirmasi, kamu mendapat satu perisai ekstra untuk balapan berikutnya. Bonus tidak bisa ditumpuk. Kamu tetap bisa bermain tanpa internet atau iklan.</p>
+<h3>Bagaimana cara memulihkan pas?</h3>
+<p>“Race Pass” adalah pembelian satu kali yang tidak habis pakai. Cat emas terbuka selamanya dan kamu mendapat satu perisai ekstra di awal setiap balapan. Sambungkan ke internet, masuk dengan Akun Apple yang dipakai saat membeli, lalu pilih “Garasi → Pulihkan pembelian”. Setelah terkonfirmasi, game berhenti memuat iklan. Progres dari perangkat lain maupun pembelian yang dicabut atau dananya dikembalikan tidak dapat dipulihkan. Untuk masalah tagihan, <a href="https://reportaproblem.apple.com/">hubungi Apple</a>.</p>
+<h3>Perlu bantuan lain?</h3>
+<p>Kirim email ke <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>. Sebutkan model perangkat, versi iOS, level atau balapan, dan langkah sebelum masalah terjadi. Jangan kirim kata sandi, kode verifikasi, atau data pembayaran.</p></div>
+<div class="translation" lang="ru"><h2>Помощь по игре</h2>
+<h3>Как получать звёзды?</h3>
+<p>Коснитесь экрана слева или справа либо смахните вбок для смены полосы. Собирайте кольца и обходите красные преграды. Бирюзовые кольца ускоряют. Доступны 60 заездов в 6 кубках и заезд дня. За финиш даётся звезда, за 60% колец или больше — две, за все — три. 15 звёзд открывают мятную окраску «Лагуна».</p>
+<h3>Как тренироваться и получить щит?</h3>
+<p>В тренировке скорость ниже, щиты бесконечны, звёзд и рекордов нет. По желанию досмотрите рекламу и закройте её. После подтверждения вы получите дополнительный щит на следующий заезд. Бонусы не складываются. Сеть и реклама для игры не нужны.</p>
+<h3>Как восстановить пропуск?</h3>
+<p>«Race Pass» — разовая нерасходуемая покупка. Навсегда открывает золотую окраску и дополнительный щит на старте каждого заезда. Подключитесь к интернету, войдите в аккаунт Apple, с которого сделана покупка, и выберите «Гараж → Восстановить покупки». После подтверждения реклама больше не загружается. Прогресс с других устройств, покупки с возвратом средств и отозванные покупки не восстанавливаются. С вопросами об оплате обратитесь в <a href="https://reportaproblem.apple.com/">службу поддержки Apple</a>.</p>
+<h3>Нужна помощь?</h3>
+<p>Напишите на <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>. Укажите модель устройства, версию iOS, номер уровня или заезда и действия перед сбоем. Не отправляйте пароли, коды подтверждения и платёжные данные.</p></div>
+<div class="translation" lang="vi"><h2>Hỗ trợ trò chơi</h2>
+<h3>Làm sao nhận sao?</h3>
+<p>Chạm trái hoặc phải hay vuốt ngang để đổi làn. Thu vòng và tránh rào đỏ. Vòng xanh ngọc giúp tăng tốc. Có 60 chặng thuộc 6 cúp và chặng hằng ngày. Về đích được 1 sao, thu ít nhất 60% số vòng được 2 sao, thu đủ được 3 sao. Đạt 15 sao mở màu sơn bạc hà “Đầm xanh”.</p>
+<h3>Luyện tập và nhận thêm khiên thế nào?</h3>
+<p>Khi luyện tập, tốc độ thấp hơn, khiên vô hạn, không tính sao hay kỷ lục. Nếu muốn, hãy xem hết rồi đóng quảng cáo. Sau khi xác nhận, bạn nhận thêm một khiên ở chặng sau. Thưởng không cộng dồn. Bạn vẫn chơi được khi không có mạng hay quảng cáo.</p>
+<h3>Làm sao để khôi phục vé?</h3>
+<p>“Race Pass” là vật phẩm không tiêu hao, chỉ mua một lần. Mở vĩnh viễn sơn vàng và thêm một khiên khi bắt đầu mỗi chặng đua. Kết nối mạng, đăng nhập bằng Tài khoản Apple đã dùng để mua và chọn “Ga ra → Khôi phục giao dịch”. Khi vé được xác nhận, trò chơi ngừng tải quảng cáo. Không thể khôi phục tiến độ từ thiết bị khác hoặc giao dịch đã hoàn tiền hay thu hồi. Về thanh toán, hãy <a href="https://reportaproblem.apple.com/">liên hệ Apple</a>.</p>
+<h3>Bạn cần trợ giúp thêm?</h3>
+<p>Gửi email đến <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> kèm kiểu máy, phiên bản iOS, màn hoặc chặng đua và thao tác ngay trước khi xảy ra sự cố. Không gửi mật khẩu, mã xác minh hoặc thông tin thanh toán.</p></div>
+<div class="translation" lang="tr"><h2>Oyun desteği</h2>
+<h3>Nasıl yıldız kazanırım?</h3>
+<p>Şerit değiştirmek için sola veya sağa dokun ya da yana kaydır. Halkaları topla, kırmızı engellerden kaçın. Turkuaz halkalar hızlandırır. 6 kupada 60 yarış ve günlük yarış vardır. Bitirince bir, halkaların en az %60’ını toplayınca iki, hepsini toplayınca üç yıldız kazanırsın. 15 yıldızla nane yeşili “Lagün” boyasını aç.</p>
+<h3>Antrenman ve ek kalkan nasıl çalışır?</h3>
+<p>Antrenmanda hız düşük, kalkan sınırsızdır. Yıldız ve rekor kaydedilmez. İstersen reklamı sonuna kadar izle ve kapat. Ödül doğrulanınca sonraki yarış için bir ek kalkan alırsın. Bonuslar birikmez. Reklam ve internet olmadan da oynayabilirsin.</p>
+<h3>Kartı nasıl geri yüklerim?</h3>
+<p>“Race Pass” bir kez satın alınan, tükenmeyen bir üründür. Altın boyayı kalıcı olarak açar ve her yarış başında bir ek kalkan verir. İnternete bağlan, satın alma işleminde kullandığın Apple Hesabı ile giriş yap ve “Garaj → Satın alımları geri yükle” yolunu izle. Kart doğrulanınca yeni reklam yüklenmez. Başka cihazların ilerlemesi, iade edilen veya iptal edilen satın alımlar geri yüklenmez. Ödeme sorunları için <a href="https://reportaproblem.apple.com/">Apple Destek</a> ile iletişime geç.</p>
+<h3>Başka bir sorun mu var?</h3>
+<p>Cihaz modelini, iOS sürümünü, bölüm veya yarış numarasını ve sorundan önce ne yaptığını <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> adresine yaz. Parola, doğrulama kodu veya ödeme bilgisi gönderme.</p></div>
+</section>
+<section id="privacy">
+<div class="translation" lang="zh-Hans"><h2>隐私政策</h2><small>更新于 2026 年 12 月 12 日</small>
+<p>本说明适用于《疾浪飞驰》iPhone 版。无需注册游戏账户。我们不会要求你授予相机、麦克风、通讯录或精确定位权限。</p>
+<h3>本机数据</h3>
+<p>比赛成绩、进度、每日记录、涂装、护盾奖励和设置保存在本机。游戏没有开发者运营的云端存档或玩家排行榜。删除 App 及其数据可清除本机记录，系统备份由你自行管理。</p>
+<h3>广告与选择</h3>
+<p>你可以不看广告。仅打开「船库」不会请求广告同意或加载广告。未购买通行证时，只有主动点按「加载广告（自愿观看）」，游戏才会检查同意状态，必要时显示 Google 同意表单，并在允许时准备激励广告。加载完成后，还要另行点按「看完广告，下一场护盾 +1」才会播放。应用请求非个性化广告并禁用广告 SDK 的发布商第一方 ID 和粗略位置自动采集。已确认拥有通行证后，不再加载新广告。</p>
+<p>为投放、统计、诊断和防范无效流量，Google Mobile Ads、User Messaging Platform 及适用广告合作方可能处理 IP 地址及由此推断的大致位置、设备标识符、广告展示与互动、性能、同意选择和崩溃信息。非个性化广告仍可能涉及上述处理。若适用，可在「设置 → 隐私选项」更改选择。了解 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用合作方应用的数据</a>及<a href="https://policies.google.com/privacy?hl=zh-CN">信息保存和管理方式</a>。</p>
+<h3>购买与支持</h3>
+<p>Apple 处理付款。游戏通过 StoreKit 核实交易和权益，无需取得你的支付卡信息。请参阅 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。若你主动联系支持，我们会使用你的邮箱和来信内容处理请求，仅在提供支持和满足适用义务所需的时间内保留。请通过上面的支持邮箱提出查询、更正、删除等请求。对于独立第三方处理的信息，也可通过其隐私政策中的渠道提出请求。</p></div>
+<div class="translation" lang="ja"><h2>プライバシーポリシー</h2><small>更新日 2026年12月12日</small>
+<p>この説明はiPhone版『Jetfin Rush』に適用されます。ゲームのアカウント登録は必要ありません。カメラ、マイク、連絡先、正確な位置情報へのアクセス許可は求めません。</p>
+<h3>端末に保存する情報</h3>
+<p>レースの成績、進行状況、毎日の記録、塗装、シールドのボーナス、設定は端末内に保存されます。開発者が運営するクラウドセーブやランキングはありません。アプリとそのデータを削除すると端末内の記録を消去できます。システムのバックアップはご自身で管理してください。</p>
+<h3>広告とプライバシー設定</h3>
+<p>広告の視聴は任意です。「ガレージ」を開くだけでは、同意の確認も広告の読み込みも行いません。パスをお持ちでない場合、「広告を読み込む（任意）」をタップしたときに初めて同意状況を確認し、必要に応じてGoogleの同意フォームを表示します。許可されていればリワード広告を準備し、その後「広告を最後まで見ると次のレースでシールド +1」をタップした場合のみ再生します。アプリはパーソナライズされていない広告をリクエストし、広告SDKのパブリッシャーのファーストパーティIDと、おおよその位置情報の自動収集を無効にします。パスの保有を確認した後は新たな広告を読み込みません。</p>
+<p>広告配信、効果測定、診断、不正なトラフィックの防止のため、Google Mobile Ads、User Messaging Platformおよび該当する広告パートナーは、IPアドレスとそこから推定される地域、端末識別子、広告の表示や操作、パフォーマンス、同意に関する選択、クラッシュ情報を処理することがあります。パーソナライズされていない広告でも同様です。対象となる場合は「設定」内の「プライバシー設定」で選択を変更できます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるパートナーアプリの情報利用</a>と<a href="https://policies.google.com/privacy?hl=ja">データの保存と管理</a>をご覧ください。</p>
+<h3>購入とお問い合わせ</h3>
+<p>決済はAppleが行います。ゲームはStoreKitで取引と購入状況を確認し、カード情報を受け取りません。<a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>もご覧ください。お問い合わせの際は、ご返信と問題の解決にメールアドレスとご連絡内容を使用します。サポートと適用される義務の履行に必要な期間のみ保管します。情報の確認、訂正、削除などは上記の窓口にご連絡ください。独立した第三者が処理する情報については、各社のプライバシーポリシーに記載の窓口にもご相談いただけます。</p></div>
+<div class="translation" lang="en"><h2>Privacy policy</h2><small>Updated December 12, 2026</small>
+<p>This policy covers Jetfin Rush for iPhone. You don’t need a game account. The game doesn’t ask for access to your camera, microphone, contacts or precise location.</p>
+<h3>Data on your device</h3>
+<p>Your race scores, progress, daily records, paint, shield bonus and settings stay on your device. The developer runs no cloud saves or player leaderboards. Delete the app and its data to clear local records. You manage system backups separately.</p>
+<h3>Ads and your choices</h3>
+<p>Ads are optional. Opening Garage alone never requests ad consent or loads an ad. If you don’t have the pass, the game checks consent only when you tap “Load optional ad”. It shows Google’s consent form if needed and prepares a rewarded ad when permitted. To play the ad, you must then tap “Watch an ad for +1 shield next race”. The app requests non-personalized ads and disables the ad SDK’s publisher first-party ID and automatic coarse location collection. Once the game confirms your pass, it stops loading new ads.</p>
+<p>Google Mobile Ads, User Messaging Platform and relevant ad partners may process your IP address and approximate location inferred from it, device identifiers, ad impressions and interactions, performance data, consent choices and crash reports. They use these to deliver and measure ads, diagnose issues and prevent invalid traffic. This may also apply to non-personalized ads. Where available, change your choices in Settings under Privacy options. Read <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from partner apps</a> and <a href="https://policies.google.com/privacy?hl=en">how it retains and manages data</a>.</p>
+<h3>Purchases and support</h3>
+<p>Apple handles payments. The game uses StoreKit to verify transactions and entitlements without receiving your card details. See <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>. If you contact us, we use your email address and message to respond. We keep them only as long as necessary to provide support and meet applicable obligations. To request access, correction or deletion, use the support email above. For information handled independently by third parties, you can also use the contact channels in their privacy policies.</p></div>
+<div class="translation" lang="zh-Hant"><h2>隱私權政策</h2><small>更新於 2026 年 12 月 12 日</small>
+<p>本政策適用於 iPhone 版《疾浪飛馳》。遊戲無須註冊帳號，也不會要求使用相機、麥克風、聯絡人或精確位置。</p>
+<h3>裝置上的資料</h3>
+<p>成績、進度、每日紀錄、塗裝與護盾獎勵和設定會儲存在裝置上。開發者未提供雲端存檔或玩家排行榜。刪除 App 和資料即可清除本機紀錄。系統備份請自行管理。</p>
+<h3>廣告與選擇</h3>
+<p>觀看廣告完全自願。只開啟「船庫」不會要求廣告同意或載入廣告。未購買通行證時，只有主動點選「載入廣告（自由選看）」，遊戲才會確認同意狀態，必要時顯示 Google 同意表單，並在許可範圍內準備獎勵廣告。載入後，還要另外點選「看完廣告，下一場護盾 +1」才會播放。遊戲要求非個人化廣告，並停用廣告 SDK 的發布商第一方 ID 和概略位置自動收集功能。確認通行證權益後便不再載入新廣告。</p>
+<p>為了投放及衡量廣告、診斷問題與防範無效流量，Google Mobile Ads, User Messaging Platform 和相關廣告合作夥伴可能處理 IP 位址及由此推估的概略位置、裝置識別碼、廣告曝光和互動、效能、同意選項與當機報告。非個人化廣告也可能涉及上述處理。若有提供，可在「設定 → 隱私權選項」變更選擇。詳見<a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何使用合作夥伴應用程式的資料</a>和<a href="https://policies.google.com/privacy?hl=zh-TW">資料保留與管理</a>。</p>
+<h3>購買與支援</h3>
+<p>Apple 負責收款。遊戲透過 StoreKit 驗證交易及權益，不會取得你的付款卡資料。請參閱<a href="https://www.apple.com/legal/privacy/">Apple 隱私權政策</a>。若你聯絡支援團隊，我們會使用你的電子郵件地址及來信內容回應，僅在提供支援及履行適用義務所需的期間內保留。請透過上述信箱要求查詢、更正或刪除資料。對於第三方獨立處理的資料，也可循其隱私權政策的聯絡管道提出要求。</p></div>
+<div class="translation" lang="ko"><h2>개인정보 처리방침</h2><small>2026년 12월 12일 업데이트</small>
+<p>이 방침은 iPhone용 Jetfin Rush 게임에 적용됩니다. 게임 계정이 필요 없으며 카메라, 마이크, 연락처, 정확한 위치에 대한 접근 권한을 요청하지 않습니다.</p>
+<h3>기기에 저장되는 정보</h3>
+<p>점수, 진행 상황, 일일 기록, 도색, 보호막 보너스 및 설정은 기기에 저장됩니다. 개발자는 클라우드 저장소나 플레이어 순위표를 운영하지 않습니다. 앱과 데이터를 삭제하면 기기 기록이 지워집니다. 시스템 백업은 직접 관리하세요.</p>
+<h3>광고와 선택권</h3>
+<p>광고 시청은 선택 사항입니다. ‘차고’ 화면을 열기만 하면 광고 동의를 요청하거나 광고를 불러오지 않습니다. 패스가 없을 때 ‘광고 불러오기(선택)’ 버튼을 눌러야 동의 상태를 확인하고 필요한 경우 Google 동의 양식을 표시합니다. 허용된 경우에만 보상형 광고를 준비하며, 이후 ‘광고를 끝까지 보면 다음 레이스에 보호막 +1’ 버튼을 따로 눌러야 재생됩니다. 게임은 비개인 맞춤 광고를 요청하며, 광고 SDK의 게시자 퍼스트 파티 ID와 대략적인 위치 자동 수집 기능을 끕니다. 패스가 확인되면 새 광고를 불러오지 않습니다.</p>
+<p>광고 게재와 측정, 문제 진단, 무효 트래픽 방지를 위해 Google Mobile Ads, User Messaging Platform 및 관련 광고 파트너는 IP 주소와 이를 통해 추정한 대략적인 위치, 기기 식별자, 광고 노출 및 상호작용, 성능, 동의 선택 사항, 비정상 종료 보고서를 처리할 수 있습니다. 비개인 맞춤 광고에도 적용될 수 있습니다. 제공되는 경우 ‘설정 → 개인정보 설정’에서 선택을 변경할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 파트너 앱 정보 사용 방법</a> 및 <a href="https://policies.google.com/privacy?hl=ko">데이터 보관 및 관리</a> 문서를 참조하세요.</p>
+<h3>구매와 지원</h3>
+<p>Apple이 결제를 처리합니다. 게임은 카드 정보를 받지 않고 StoreKit으로 거래와 이용 권한을 확인합니다. <a href="https://www.apple.com/legal/privacy/">Apple 개인정보 처리방침</a> 문서를 참조하세요. 문의 시 이메일 주소와 메시지를 답변에 사용하며 지원 및 관련 의무 이행에 필요한 기간만 보관합니다. 열람, 정정, 삭제 요청은 위 이메일로 보내 주세요. 제3자가 독립적으로 처리하는 정보는 해당 개인정보 처리방침의 연락처로도 요청할 수 있습니다.</p></div>
+<div class="translation" lang="es"><h2>Política de privacidad</h2><small>Actualizada el 12 de diciembre de 2026</small>
+<p>Esta política se aplica a Jetfin Rush para iPhone. No necesitas una cuenta de juego. No pedimos acceso a la cámara, al micrófono, a los contactos ni a tu ubicación precisa.</p>
+<h3>Datos del dispositivo</h3>
+<p>Las puntuaciones, el progreso, los registros diarios, la pintura, la bonificación de escudo y los ajustes se guardan en el dispositivo. El desarrollador no gestiona partidas en la nube ni clasificaciones. Para borrar los registros locales, elimina la app y sus datos. Tú gestionas las copias del sistema por separado.</p>
+<h3>Anuncios y preferencias</h3>
+<p>Ver anuncios es opcional. Abrir «Garaje» no solicita consentimiento ni carga anuncios. Si no tienes el pase, solo al tocar «Cargar anuncio opcional» se comprueba el consentimiento. Se muestra el formulario de Google si hace falta y se prepara un anuncio con recompensa si está permitido. Para reproducirlo, debes tocar después «Ve el anuncio completo para ganar +1 escudo en la próxima carrera». La app solicita anuncios no personalizados y desactiva el identificador propio del editor y la recopilación automática de la ubicación aproximada del SDK de anuncios. Al confirmar el pase se dejan de cargar anuncios.</p>
+<p>Google Mobile Ads, User Messaging Platform y los socios publicitarios pertinentes pueden tratar tu IP y la ubicación aproximada deducida de ella, identificadores del dispositivo, impresiones e interacciones con anuncios, rendimiento, decisiones de consentimiento e informes de fallos. Se usan para mostrar y medir anuncios, diagnosticar problemas y evitar tráfico no válido, incluso con anuncios no personalizados. Si está disponible, cambia tus preferencias en «Ajustes → Opciones de privacidad». Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo usa Google los datos de apps asociadas</a> y <a href="https://policies.google.com/privacy?hl=es">Conservación y gestión de datos</a>.</p>
+<h3>Compras y asistencia</h3>
+<p>Apple procesa los pagos. El juego verifica las transacciones y los derechos adquiridos con StoreKit sin recibir los datos de tu tarjeta. Consulta la <a href="https://www.apple.com/legal/privacy/">Política de privacidad de Apple</a>. Si nos escribes, usamos tu correo y mensaje para responder. Los conservamos solo el tiempo necesario para ayudarte y cumplir las obligaciones aplicables. Para solicitar acceso, corrección o eliminación, escribe al correo de asistencia indicado arriba. Para datos tratados de forma independiente por terceros también puedes usar los contactos de sus políticas de privacidad.</p></div>
+<div class="translation" lang="fr"><h2>Politique de confidentialité</h2><small>Mise à jour le 12 décembre 2026</small>
+<p>Cette politique concerne Jetfin Rush sur iPhone. Aucun compte de jeu n’est requis. Le jeu ne demande pas accès à la caméra, au micro, aux contacts ni à votre position précise.</p>
+<h3>Données sur votre appareil</h3>
+<p>Les scores, la progression, les résultats quotidiens, la peinture, le bonus de bouclier et les réglages restent sur l’appareil. Le développeur ne gère ni sauvegarde en ligne ni classement. Supprimez l’app et ses données pour effacer les enregistrements locaux. Vous gérez séparément les sauvegardes du système.</p>
+<h3>Publicité et choix</h3>
+<p>Les pubs sont facultatives. Ouvrir « Garage » ne déclenche ni demande de consentement ni chargement de pub. Sans pass, le jeu ne vérifie votre consentement que si vous touchez « Charger la pub facultative ». Il affiche le formulaire de Google si nécessaire et prépare une pub avec récompense si cela est autorisé. Pour lancer la lecture, vous devez ensuite toucher « Regardez toute la pub pour +1 bouclier à la prochaine course ». Il demande des pubs non personnalisées et désactive l’identifiant propriétaire de l’éditeur ainsi que la collecte automatique de la position approximative du SDK publicitaire. Le chargement des pubs cesse dès confirmation du pass.</p>
+<p>Google Mobile Ads, User Messaging Platform et les partenaires publicitaires concernés peuvent traiter votre adresse IP, la position approximative qui en découle, les identifiants de l’appareil, les impressions et interactions publicitaires, les performances, les choix de consentement et les rapports de plantage. Ces données servent à diffuser et mesurer les pubs, à diagnostiquer les problèmes et à prévenir le trafic incorrect, même pour les pubs non personnalisées. Si disponible, modifiez vos choix dans « Réglages → Confidentialité ». Voir <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Utilisation par Google des données des applications partenaires</a> et <a href="https://policies.google.com/privacy?hl=fr">Conservation et gestion des données</a>.</p>
+<h3>Achats et assistance</h3>
+<p>Apple gère les paiements. Le jeu vérifie les transactions et les droits via StoreKit sans recevoir vos données de carte. Consultez la <a href="https://www.apple.com/legal/privacy/">Politique de confidentialité d’Apple</a>. En cas de demande, nous utilisons votre adresse et votre message pour répondre et ne les conservons que le temps nécessaire à l’assistance et au respect des obligations applicables. Écrivez à l’adresse ci-dessus pour demander l’accès, la rectification ou l’effacement. Pour les données traitées indépendamment par des tiers, vous pouvez aussi utiliser les contacts indiqués dans leurs politiques de confidentialité.</p></div>
+<div class="translation" lang="de"><h2>Datenschutz</h2><small>Stand 12. Dezember 2026</small>
+<p>Diese Hinweise gelten für Jetfin Rush auf dem iPhone. Du brauchst kein Spielkonto. Das Spiel fordert keinen Zugriff auf Kamera, Mikrofon, Kontakte oder genauen Standort an.</p>
+<h3>Daten auf deinem Gerät</h3>
+<p>Punkte, Fortschritt, Tagesergebnisse, Lack, Schildbonus und Einstellungen bleiben auf deinem Gerät. Der Entwickler betreibt weder Cloud-Spielstände noch Ranglisten. Lösche die App mit ihren Daten, um lokale Einträge zu entfernen. Systemsicherungen verwaltest du selbst.</p>
+<h3>Werbung und deine Wahl</h3>
+<p>Werbung ist freiwillig. Das Öffnen von „Garage“ löst weder eine Einwilligungsanfrage noch das Laden einer Anzeige aus. Ohne Pass prüft das Spiel deine Einwilligung erst, wenn du auf „Werbung laden (optional)“ tippst. Bei Bedarf erscheint das Google-Formular. Wenn zulässig, wird eine Anzeige mit Belohnung vorbereitet. Sie startet erst, wenn du anschließend auf „Werbung bis zum Ende ansehen für +1 Schild im nächsten Rennen“ tippst. Die App fordert nicht personalisierte Werbung an und deaktiviert im Werbe-SDK die eigene ID des Publishers und die automatische Erfassung des ungefähren Standorts. Bei bestätigtem Pass lädt sie keine weiteren Anzeigen.</p>
+<p>Google Mobile Ads, User Messaging Platform und beteiligte Werbepartner können IP-Adresse und daraus abgeleiteten ungefähren Standort, Gerätekennungen, Anzeigenaufrufe und Interaktionen, Leistungsdaten, Einwilligungsentscheidungen und Absturzberichte verarbeiten. Das dient der Auslieferung und Messung von Werbung, der Diagnose und der Vermeidung ungültiger Zugriffe, auch bei nicht personalisierter Werbung. Falls verfügbar, ändere deine Wahl unter „Einstellungen → Datenschutzoptionen“. Siehe <a href="https://policies.google.com/technologies/partner-sites?hl=de">Googles Datennutzung in Partner-Apps</a> und <a href="https://policies.google.com/privacy?hl=de">Speicherung und Verwaltung</a>.</p>
+<h3>Käufe und Support</h3>
+<p>Apple wickelt Zahlungen ab. Das Spiel prüft Transaktionen und Berechtigungen über StoreKit, ohne Kartendaten zu erhalten. Siehe <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a>. Für Antworten verwenden wir deine E-Mail-Adresse und Nachricht. Wir speichern sie nur so lange, wie es für Support und geltende Verpflichtungen nötig ist. Für Auskunft, Berichtigung oder Löschung schreibe an die Adresse oben. Für eigenständig von Dritten verarbeitete Daten kannst du auch die Kontakte in deren Datenschutzhinweisen nutzen.</p></div>
+<div class="translation" lang="pt-BR"><h2>Política de privacidade</h2><small>Atualizada em 12 de dezembro de 2026</small>
+<p>Esta política vale para Jetfin Rush no iPhone. Não é preciso criar uma conta de jogo. Não pedimos acesso à câmera, ao microfone, aos contatos nem à localização exata.</p>
+<h3>Dados no aparelho</h3>
+<p>Pontuação, progresso, registros diários, pintura, bônus de escudo e ajustes ficam no aparelho. O desenvolvedor não mantém jogos salvos na nuvem nem classificações de jogadores. Apague o app e seus dados para remover os registros locais. Você gerencia os backups do sistema separadamente.</p>
+<h3>Anúncios e escolhas</h3>
+<p>Assistir a anúncios é opcional. Só abrir “Garagem” não solicita consentimento nem carrega anúncios. Sem o passe, o jogo só verifica o consentimento quando você toca em “Carregar anúncio opcional”. Ele mostra o formulário do Google se necessário e prepara um anúncio premiado se permitido. Para reproduzir o anúncio, toque depois em “Assista ao anúncio até o fim e ganhe +1 escudo na próxima corrida”. Solicita anúncios não personalizados e desativa no SDK de anúncios o ID próprio do editor e a coleta automática da localização aproximada. Com o passe confirmado, não carrega novos anúncios.</p>
+<p>Google Mobile Ads, User Messaging Platform e os parceiros de publicidade envolvidos podem tratar seu IP e a localização aproximada inferida dele, identificadores do aparelho, impressões e interações com anúncios, desempenho, escolhas de consentimento e relatórios de falhas. Esses dados servem para exibir e medir anúncios, diagnosticar problemas e evitar tráfego inválido, mesmo em anúncios não personalizados. Se disponível, altere suas escolhas em “Ajustes → Opções de privacidade”. Consulte <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">Como o Google usa informações de apps parceiros</a> e <a href="https://policies.google.com/privacy?hl=pt-BR">Retenção e gerenciamento de dados</a>.</p>
+<h3>Compras e suporte</h3>
+<p>A Apple processa pagamentos. O jogo verifica transações e direitos de compra com StoreKit sem receber os dados do cartão. Consulte a <a href="https://www.apple.com/legal/privacy/">Política de privacidade da Apple</a>. Usamos seu e-mail e mensagem para responder ao contato e os guardamos somente pelo tempo necessário ao suporte e às obrigações aplicáveis. Solicite acesso, correção ou exclusão pelo e-mail acima. Para informações tratadas de forma independente por terceiros, também é possível usar os canais das políticas de privacidade deles.</p></div>
+<div class="translation" lang="it"><h2>Informativa sulla privacy</h2><small>Aggiornata il 12 dicembre 2026</small>
+<p>Questa informativa riguarda Jetfin Rush per iPhone. Non serve un account di gioco. Non chiediamo accesso alla fotocamera, al microfono, ai contatti o alla posizione precisa.</p>
+<h3>Dati sul dispositivo</h3>
+<p>Punteggi, progressi, risultati giornalieri, vernice, bonus scudo e impostazioni restano sul dispositivo. Lo sviluppatore non gestisce salvataggi cloud né classifiche. Per cancellare i dati locali elimina l’app e i suoi dati. Gestisci separatamente i backup del sistema.</p>
+<h3>Pubblicità e scelte</h3>
+<p>Guardare gli spot è facoltativo. La sola apertura di «Garage» non richiede il consenso e non carica spot. Se non hai il pass, il gioco verifica il consenso solo quando tocchi «Carica spot facoltativo». Mostra il modulo di Google se necessario e prepara uno spot con premio se consentito. Per avviarlo devi poi toccare «Guarda tutto lo spot per avere +1 scudo nella prossima gara». Richiede annunci non personalizzati e disattiva nell’SDK pubblicitario l’ID proprietario dell’editore e la raccolta automatica della posizione approssimativa. Confermato il pass, non carica più spot.</p>
+<p>Google Mobile Ads, User Messaging Platform e i partner pubblicitari coinvolti possono trattare indirizzo IP e posizione approssimativa dedotta, identificativi del dispositivo, visualizzazioni e interazioni pubblicitarie, prestazioni, scelte di consenso e rapporti sugli arresti anomali. Servono a mostrare e misurare gli annunci, diagnosticare problemi e prevenire traffico non valido, anche per annunci non personalizzati. Se disponibile, cambia le scelte in «Impostazioni → Opzioni privacy». Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it">Uso dei dati delle app partner da parte di Google</a> e <a href="https://policies.google.com/privacy?hl=it">Conservazione e gestione dei dati</a>.</p>
+<h3>Acquisti e assistenza</h3>
+<p>Apple gestisce i pagamenti. Il gioco verifica transazioni e diritti tramite StoreKit senza ricevere dati della carta. Consulta l’<a href="https://www.apple.com/legal/privacy/">Informativa sulla privacy di Apple</a>. Se ci contatti, utilizziamo indirizzo email e messaggio per rispondere e li conserviamo solo per il tempo necessario all’assistenza e agli obblighi applicabili. Per accesso, rettifica o cancellazione scrivi all’indirizzo indicato sopra. Per dati trattati autonomamente da terzi puoi anche usare i contatti nelle rispettive informative sulla privacy.</p></div>
+<div class="translation" lang="id"><h2>Kebijakan privasi</h2><small>Diperbarui 12 Desember 2026</small>
+<p>Kebijakan ini berlaku untuk Jetfin Rush di iPhone. Akun game tidak diperlukan. Game tidak meminta akses ke kamera, mikrofon, kontak, atau lokasi presisi.</p>
+<h3>Data di perangkat</h3>
+<p>Skor, progres, catatan harian, cat, bonus perisai, dan pengaturan disimpan di perangkat. Pengembang tidak mengelola penyimpanan cloud atau papan peringkat. Hapus aplikasi beserta datanya untuk menghapus catatan lokal. Cadangan sistem kamu kelola sendiri.</p>
+<h3>Iklan dan pilihanmu</h3>
+<p>Menonton iklan bersifat opsional. Membuka “Garasi” saja tidak meminta persetujuan atau memuat iklan. Tanpa pas, game baru memeriksa persetujuan saat kamu mengetuk “Muat iklan opsional”. Formulir Google muncul jika diperlukan dan iklan berhadiah disiapkan jika diizinkan. Iklan baru diputar setelah kamu mengetuk “Tonton iklan sampai selesai untuk +1 perisai di balapan berikutnya” secara terpisah. Game meminta iklan yang tidak dipersonalisasi serta menonaktifkan ID pihak pertama penayang dan pengumpulan otomatis perkiraan lokasi pada SDK iklan. Setelah pas terkonfirmasi, game tidak memuat iklan baru.</p>
+<p>Google Mobile Ads, User Messaging Platform dan partner iklan terkait dapat memproses alamat IP dan perkiraan lokasi dari IP tersebut, ID perangkat, tayangan dan interaksi iklan, kinerja, pilihan persetujuan, serta laporan error aplikasi. Data ini digunakan untuk menayangkan dan mengukur iklan, mendiagnosis masalah, dan mencegah traffic tidak valid, termasuk pada iklan yang tidak dipersonalisasi. Jika tersedia, ubah pilihan di “Pengaturan → Opsi privasi”. Lihat <a href="https://policies.google.com/technologies/partner-sites?hl=id">Cara Google memakai data aplikasi partner</a> dan <a href="https://policies.google.com/privacy?hl=id">Penyimpanan dan pengelolaan data</a>.</p>
+<h3>Pembelian dan bantuan</h3>
+<p>Apple menangani pembayaran. Game memverifikasi transaksi dan hak akses melalui StoreKit tanpa menerima detail kartu. Lihat <a href="https://www.apple.com/legal/privacy/">Kebijakan privasi Apple</a>. Jika kamu menghubungi kami, alamat email dan pesanmu digunakan untuk menanggapi dan hanya disimpan selama diperlukan untuk bantuan serta kewajiban yang berlaku. Untuk akses, koreksi, atau penghapusan, gunakan email di atas. Untuk data yang diproses secara mandiri oleh pihak ketiga, kamu juga bisa memakai kontak di kebijakan privasi mereka.</p></div>
+<div class="translation" lang="ru"><h2>Политика конфиденциальности</h2><small>Обновлено 12 декабря 2026 г.</small>
+<p>Эта политика относится к игре Jetfin Rush для iPhone. Игровой аккаунт не нужен. Игра не запрашивает доступ к камере, микрофону, контактам или точному местоположению.</p>
+<h3>Данные на устройстве</h3>
+<p>Очки, прогресс, ежедневные результаты, окраска, бонусный щит и настройки сохраняются на устройстве. Разработчик не ведёт облачных сохранений или рейтингов игроков. Чтобы убрать локальные записи, удалите приложение вместе с данными. Резервными копиями системы вы управляете отдельно.</p>
+<h3>Реклама и ваш выбор</h3>
+<p>Просмотр рекламы добровольный. Если просто открыть «Гараж», игра не запросит согласие и не загрузит рекламу. Без пропуска игра проверяет согласие только после нажатия «Загрузить рекламу по желанию». При необходимости появится форма Google. Если разрешено, игра подготовит рекламу с наградой. Для запуска нужно отдельно нажать «Досмотрите рекламу, чтобы получить +1 щит в следующем заезде». Игра запрашивает неперсонализированную рекламу и отключает собственный идентификатор издателя и автоматический сбор примерного местоположения в рекламном SDK. После подтверждения пропуска новая реклама не загружается.</p>
+<p>Google Mobile Ads, User Messaging Platform и соответствующие рекламные партнёры могут обрабатывать IP-адрес и определённое по нему примерное местоположение, идентификаторы устройства, показы рекламы и взаимодействие с ней, данные о производительности, выбранные варианты согласия и отчёты о сбоях. Это нужно для показа и оценки рекламы, диагностики и предотвращения недействительного трафика, в том числе при неперсонализированной рекламе. Если доступно, измените выбор в разделе «Настройки → Конфиденциальность». Подробнее в разделах «<a href="https://policies.google.com/technologies/partner-sites?hl=ru">Как Google использует данные приложений партнёров</a>» и «<a href="https://policies.google.com/privacy?hl=ru">Хранение данных и управление ими</a>».</p>
+<h3>Покупки и поддержка</h3>
+<p>Оплату обрабатывает Apple. Игра проверяет транзакции и права через StoreKit, не получая данные карты. См. «<a href="https://www.apple.com/legal/privacy/">Политика конфиденциальности Apple</a>». Для ответа мы используем адрес электронной почты и текст обращения. Они хранятся лишь на срок, необходимый для поддержки и выполнения применимых обязательств. Для доступа, исправления или удаления напишите на адрес выше. Если третьи лица обрабатывают данные независимо, можно также использовать контакты из их политик конфиденциальности.</p></div>
+<div class="translation" lang="vi"><h2>Chính sách quyền riêng tư</h2><small>Cập nhật ngày 12 tháng 12 năm 2026</small>
+<p>Chính sách này áp dụng cho Jetfin Rush trên iPhone. Không cần tài khoản trò chơi. Chúng tôi không yêu cầu truy cập camera, micrô, danh bạ hoặc vị trí chính xác.</p>
+<h3>Dữ liệu trên thiết bị</h3>
+<p>Điểm số, tiến độ, kết quả hằng ngày, màu sơn, khiên thưởng và cài đặt được lưu trên thiết bị. Nhà phát triển không quản lý bản lưu đám mây hay bảng xếp hạng. Xóa ứng dụng và dữ liệu để xóa bản ghi cục bộ. Bạn tự quản lý bản sao lưu hệ thống.</p>
+<h3>Quảng cáo và lựa chọn</h3>
+<p>Bạn có thể chọn xem hoặc bỏ qua quảng cáo. Chỉ mở “Ga ra” sẽ không yêu cầu sự đồng ý hay tải quảng cáo. Nếu chưa có vé, trò chơi chỉ kiểm tra sự đồng ý khi bạn chạm vào “Tải quảng cáo tùy chọn”. Trò chơi hiển thị biểu mẫu của Google nếu cần và chuẩn bị quảng cáo có thưởng khi được phép. Sau đó bạn phải chạm riêng vào “Xem hết quảng cáo để nhận thêm 1 khiên cho chặng sau” thì quảng cáo mới phát. Trò chơi yêu cầu quảng cáo không cá nhân hóa, tắt mã nhận dạng bên thứ nhất của nhà xuất bản và tính năng tự động thu thập vị trí gần đúng trong SDK quảng cáo. Khi xác nhận vé, trò chơi ngừng tải quảng cáo mới.</p>
+<p>Google Mobile Ads, User Messaging Platform và các đối tác quảng cáo liên quan có thể xử lý địa chỉ IP và vị trí gần đúng suy ra từ IP, mã nhận dạng thiết bị, lượt hiển thị và tương tác quảng cáo, hiệu suất, lựa chọn đồng ý và báo cáo sự cố. Dữ liệu phục vụ việc phân phối và đo lường quảng cáo, chẩn đoán lỗi và ngăn lưu lượng truy cập không hợp lệ, kể cả với quảng cáo không cá nhân hóa. Nếu có, hãy đổi lựa chọn ở “Cài đặt → Tùy chọn riêng tư”. Xem <a href="https://policies.google.com/technologies/partner-sites?hl=vi">Cách Google dùng dữ liệu từ ứng dụng đối tác</a> và <a href="https://policies.google.com/privacy?hl=vi">Lưu giữ và quản lý dữ liệu</a>.</p>
+<h3>Mua hàng và hỗ trợ</h3>
+<p>Apple xử lý thanh toán. Trò chơi dùng StoreKit để xác minh giao dịch và quyền lợi mà không nhận thông tin thẻ. Xem <a href="https://www.apple.com/legal/privacy/">Chính sách quyền riêng tư của Apple</a>. Khi bạn liên hệ, chúng tôi dùng địa chỉ email và nội dung thư để phản hồi, chỉ lưu trong thời gian cần thiết để hỗ trợ và thực hiện nghĩa vụ áp dụng. Để yêu cầu truy cập, sửa hoặc xóa dữ liệu, hãy gửi thư đến địa chỉ trên. Với dữ liệu do bên thứ ba xử lý độc lập, bạn cũng có thể liên hệ theo chính sách quyền riêng tư của họ.</p></div>
+<div class="translation" lang="tr"><h2>Gizlilik politikası</h2><small>12 Aralık 2026 tarihinde güncellendi</small>
+<p>Bu politika Jetfin Rush oyununun iPhone sürümü için geçerlidir. Oyun hesabı gerekmez. Kamera, mikrofon, kişiler veya kesin konuma erişim istemeyiz.</p>
+<h3>Cihazdaki veriler</h3>
+<p>Puanlar, ilerleme, günlük kayıtlar, boya, kalkan bonusu ve ayarlar cihazında saklanır. Geliştirici bulut kaydı veya oyuncu sıralaması tutmaz. Yerel kayıtları silmek için uygulamayı verileriyle sil. Sistem yedeklerini ayrıca sen yönetirsin.</p>
+<h3>Reklamlar ve seçimlerin</h3>
+<p>Reklam izlemek isteğe bağlıdır. Sadece “Garaj” ekranını açmak izin isteğini veya reklam yüklemeyi başlatmaz. Kartın yoksa oyun iznini ancak “İsteğe bağlı reklamı yükle” düğmesine dokunduğunda kontrol eder. Gerekirse Google izin formu gösterilir ve izin varsa ödüllü reklam hazırlanır. Reklam yalnızca daha sonra “Reklamı sonuna kadar izle, sonraki yarışta +1 kalkan kazan” düğmesine ayrıca dokunursan oynatılır. Kişiselleştirilmemiş reklam ister, reklam SDK’sında yayıncının birinci taraf kimliğini ve yaklaşık konumun otomatik toplanmasını devre dışı bırakır. Kart doğrulanınca yeni reklam yüklemez.</p>
+<p>Google Mobile Ads, User Messaging Platform ve ilgili reklam iş ortakları IP adresini ve bundan çıkarılan yaklaşık konumu, cihaz tanımlayıcılarını, reklam gösterim ve etkileşimlerini, performansı, izin tercihlerini ve kilitlenme raporlarını işleyebilir. Bunlar reklam sunumu ve ölçümü, sorun teşhisi ve geçersiz trafiği önlemek için kullanılır. Kişiselleştirilmemiş reklamlarda da bu işlemler yapılabilir. Varsa tercihlerini “Ayarlar → Gizlilik seçenekleri” bölümünden değiştir. Ayrıntılar için <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google’ın iş ortağı uygulamalarındaki verileri kullanması</a> ve <a href="https://policies.google.com/privacy?hl=tr">Verilerin saklanması ve yönetimi</a> sayfalarına bak.</p>
+<h3>Satın alma ve destek</h3>
+<p>Ödemeleri Apple işler. Oyun kart bilgilerini almadan StoreKit ile işlemleri ve hakları doğrular. <a href="https://www.apple.com/legal/privacy/">Apple gizlilik politikası</a> belgesine bak. Destek istediğinde e-posta adresini ve mesajını yanıt vermek için kullanır, yalnızca destek ve geçerli yükümlülükler için gerekli süre boyunca saklarız. Erişim, düzeltme veya silme taleplerini yukarıdaki adrese gönder. Üçüncü tarafların bağımsız işlediği veriler için kendi gizlilik politikalarındaki iletişim kanallarını da kullanabilirsin.</p></div>
+</section>
+</main>
+<footer><a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a></footer>
+<script>
+(() => {
+  const links = document.querySelectorAll(".languages a");
+  for (const link of links) {
+    if (link.lang === document.documentElement.lang) link.setAttribute("aria-current","page");
+  }
+  function retainSection() {
+    const hash = ["#support","#privacy"].includes(location.hash) ? location.hash : "";
+    for (const link of links) link.href = "?lang=" + link.lang + hash;
+  }
+  retainSection();
+  window.addEventListener("hashchange",retainSection);
+})();
+</script>
+</body>
+</html>
