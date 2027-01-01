@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Whalelight Aquarium · Game support and privacy</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}
+body{margin:0;background:#f8f9f2;color:#132e35;font:1.03rem/1.72 system-ui,-apple-system,"Hiragino Sans","PingFang SC",sans-serif;overflow-wrap:anywhere}
+header{background:#103c47;color:#fdfbf2}
+.frame{width:min(46rem,90%);margin:auto}
+nav,.actions,footer [data-copy]{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.1rem}
+.lang{padding:1.2rem 0 2.4rem;font-size:.91rem}
+.lang .platform{margin-inline-end:auto;letter-spacing:.05em;color:#acd8d1}
+a{color:#006052;text-decoration-thickness:1px;text-underline-offset:4px}
+header a{color:#eaf5ef}a:focus-visible{outline:3px solid #d47a19;outline-offset:4px}
+.lang a{padding:.45rem 0}.lang [aria-current]{color:#ffdc92;text-decoration-thickness:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-family:Georgia,"Hiragino Mincho ProN","Songti SC",serif;font-weight:500;font-size:clamp(2.5rem,7vw,4.2rem);letter-spacing:-.035em}
+h2{font-size:1.86rem;color:#103c47;margin-block-end:1.5rem}
+h3{font-size:1.12rem;margin-block-end:.42rem}
+article+article{margin-block-start:1.55rem}
+.lead{font-size:1.08rem;color:#d5ebe6;max-width:34em;margin-block:1rem 1.65rem}
+.actions a{display:inline-flex;align-items:center;min-height:46px;padding:.55rem 1rem;border-radius:.4rem;border:1px solid #83b4b7;text-decoration:none;font-weight:600}
+.actions a:first-child{background:#ffdb8e;color:#153942;border-color:#ffdb8e}
+.wave{display:block;width:100%;height:clamp(38px,6vw,80px);margin-top:1.4rem}
+main section{padding-block:2rem 2.55rem}
+section+section,footer{border-top:1px solid #b9d1c9}
+.refs{margin:1.5rem 0 0;list-style:none;padding:0}
+.refs a{display:inline-block;padding-block:.4rem}
+footer [data-copy]{--layout:flex;justify-content:space-between;padding:1.1rem 0 2.6rem;font-size:.92rem}
+[data-copy]+[data-copy]{margin-block-start:2.2rem}
+html[data-lang] [data-copy]{display:none}
+html[data-lang=en] [data-copy][lang=en],html[data-lang=ja] [data-copy][lang=ja],html[data-lang=zh-Hans] [data-copy][lang=zh-Hans]{display:var(--layout,block);margin-block-start:0}
+@media(max-width:33rem){.lang{padding-bottom:1.55rem}.platform{flex-basis:100%}.actions{gap:.65rem}.frame{width:88%}h1{font-size:2.2rem}.lead{font-size:1rem}}
+</style>
+<script>
+(() => {
+ const names={en:'Whalelight Aquarium · Game support and privacy',ja:'くじら灯りの水族館 · サポートとプライバシー','zh-Hans':'鲸眠湾 · 游戏支持与隐私政策'};
+ const value=new URLSearchParams(location.search).get('lang') || navigator.language || 'en';
+ const lang=/^ja(?:-|$)/i.test(value)?'ja':/^zh(?:-|$)/i.test(value)?'zh-Hans':'en';
+ document.documentElement.lang=lang;
+ document.documentElement.dataset.lang=lang;
+ document.title=names[lang];
+ document.addEventListener('DOMContentLoaded',()=>{
+   const links=document.querySelectorAll('.lang a');
+   function point(){
+     const anchor=location.hash==='#privacy'?'#privacy':location.hash==='#support'?'#support':'';
+     for(const a of links){
+       a.href='?lang='+a.lang+anchor;
+       if(a.lang===lang)a.setAttribute('aria-current','page');
+     }
+   }
+   point();
+   window.addEventListener('hashchange',point);
+ });
+})();
+</script>
+</head>
+<body>
+<header>
+<div class="frame">
+<nav class="lang" aria-label="Language · 言語 · 语言">
+<span class="platform">iPhone &nbsp; / &nbsp; iOS 16+</span>
+<a lang="ja" href="?lang=ja">日本語</a>
+<a lang="zh-Hans" href="?lang=zh-Hans">简体中文</a>
+<a lang="en" href="?lang=en">English</a>
+</nav>
+<div lang="en" data-copy>
+<h1>Whalelight Aquarium</h1><p class="lead">For iPhone with iOS 16 or later. Play the first three nights in English, Japanese or Simplified Chinese. Nights four and five and the museum use Simplified Chinese.</p>
+<nav class="actions"><a href="#support">Game support</a><a href="#privacy">Privacy policy</a></nav>
+</div>
+<div lang="ja" data-copy>
+<h1>くじら灯りの水族館</h1><p class="lead">iOS 16 以降の iPhone 向けです。第三夜までは日本語、英語、簡体字中国語で遊べます。第四夜、第五夜と博物館は簡体字中国語で表示されます。</p>
+<nav class="actions"><a href="#support">ゲームサポート</a><a href="#privacy">プライバシーポリシー</a></nav>
+</div>
+<div lang="zh-Hans" data-copy>
+<h1>鲸眠湾</h1><p class="lead">适用于装有 iOS 16 或更高版本的 iPhone。前三夜可选简体中文、日语和英语。第四夜、第五夜和博物馆为简体中文。</p>
+<nav class="actions"><a href="#support">游戏支持</a><a href="#privacy">隐私政策</a></nav>
+</div>
+
+</div>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#245664" d="M0 28Q175 2 340 32T680 35T1020 34T1440 18V80H0Z"/>
+<path fill="#55908d" d="M0 58Q260 72 520 38T1020 48T1440 36V80H0Z"/>
+<path fill="#f8f9f2" d="M0 52Q200 21 400 54T810 56T1210 54T1440 59V80H0Z"/>
+</svg>
+</header>
+<main class="frame">
+<section id="support">
+<div lang="en" data-copy>
+<h2>Game support</h2>
+<article><h3>Where is my save?</h3>
+<p>Progress, settings and supply tickets stay on this device. If an order looks wrong, keep the app installed and avoid restarting the story. Include the last order you finished when you contact us.</p></article>
+<article><h3>Where do I find Harbor supplies?</h3>
+<p>During the first three nights, tap the energy counter above the merge board or at the bottom of the exploration screen. Nights four and five have a separate supply station. Use “Back”, close any menu and return to an earlier harbor exploration screen for Harbor supplies. You can finish the story for free. Energy returns during play, one unit every 30 seconds. Delivering an order restores 10 units, up to the cap.</p></article>
+<article><h3>Why is the purchase button missing?</h3>
+<p>In regular play, finish the third order, “First cup”. Choose who gets the water and finish the dialogue. Keep at least one unit of energy. Open Harbor supplies, wait for any current action to finish and look for the App Store price next to “Harbormaster”. If you already own the license, the panel shows your entitlement. If the price does not load, check your connection and App Store availability.</p></article>
+<article><h3>What does the Harbormaster License include?</h3>
+<p>This optional one-time purchase lets you claim available tickets without watching an ad. On the results screen after the second night, choose “Dress the pier” and then “Starwhale suite”.</p></article>
+<article><h3>Why can’t I claim another ticket?</h3>
+<p>Ads and license claims share three tickets per local save per day. The limit resets at 00:00 UTC, or 9 AM in Japan. Claims pause after order 18 until you enter the kitchen and again after order 27. Replay lets you use the day’s remaining claims. If no ad is available, you can keep playing.</p></article>
+<article><h3>How do I restore my purchase?</h3>
+<p>Connect to the internet and use the Apple Account that made the purchase. Open Harbor supplies and tap “Restore purchases”, even early in the story. Restoration checks the license. Your story and ticket balance stay with the local save.</p></article>
+<article><h3>Contact the developer</h3>
+<p>Email <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> with the iPhone model, iOS and game versions, night, order and what you tried. Please leave out passwords, verification codes and payment details.</p></article>
+
+</div>
+<div lang="ja" data-copy>
+<h2>ゲームサポート</h2>
+<article><h3>セーブデータはどこにありますか？</h3>
+<p>進行状況、設定、補給券はこの端末に保存されます。進行に問題がある場合はアプリを消したり、最初からやり直したりせず、最後に終えた依頼をお知らせください。</p></article>
+<article><h3>「港の補給」はどこですか？</h3>
+<p>第三夜までは合成ボードの上部、または探索画面の下部にある体力表示をタップします。第四夜と第五夜の補給所は別です。「戻る」で退出し、開いているメニューを閉じて第三夜までの港の探索画面に戻ってください。本編は無料で最後まで遊べます。プレイ中は30秒で体力が1、依頼を達成すると10回復します。上限を超えては回復しません。</p></article>
+<article><h3>購入ボタンが見つかりません</h3>
+<p>通常プレイで三つ目の依頼を終え、最初の一杯を渡す相手を選び、会話を最後まで進めます。体力が1以上ある状態で「港の補給」を開き、処理中の操作が終わってから「港長ライセンス」の横に価格が表示されるまでお待ちください。購入済みの場合は所有状態が表示されます。価格が出ないときは通信環境と App Store の利用状況をご確認ください。</p></article>
+<article><h3>港長ライセンスで何ができますか？</h3>
+<p>一度の購入で、補給券を受け取れるときに広告を見ずに直接受け取れます。第二夜の終了画面で「桟橋の飾り」から「星クジラの夜」を選べます。</p></article>
+<article><h3>補給券を受け取れないのはなぜですか？</h3>
+<p>広告とライセンスを合わせて、端末のセーブデータごとに1日3枚までです。日本時間の午前9時（UTC 0時）にリセットされます。18件目の完了後は食堂に入るまで、27件目の完了後は再プレイまで配布が止まります。再プレイでは当日の残り分を使えます。広告がなくても遊べます。</p></article>
+<article><h3>購入を復元するには？</h3>
+<p>購入時と同じ Apple Account を使い、インターネットに接続します。「港の補給」で「購入を復元」をタップしてください。序盤から利用できます。復元の対象はライセンスです。物語の進行と補給券は端末のセーブデータに残ります。</p></article>
+<article><h3>開発者へのお問い合わせ</h3>
+<p><a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a> 宛てに機種、iOS とゲームのバージョン、何夜目のどの依頼か、直前の操作をお送りください。パスワード、認証コード、支払い情報は送らないでください。</p></article>
+
+</div>
+<div lang="zh-Hans" data-copy>
+<h2>游戏支持</h2>
+<article><h3>进度存在哪里？</h3>
+<p>进度、设置和补给券保存在这台设备上。如果订单或进度异常，请保留应用，先别重新开始。联系我们时请写明最后完成的订单。</p></article>
+<article><h3>在哪里找「港口补给」？</h3>
+<p>前三夜，点合成盘上方或探索页底部的体力数字。第四、第五夜的「补给站」是另一处设施。请先点「返回」，关掉打开的菜单，回到前三夜的港口探索页。主线可以免费完成。游玩时每 30 秒恢复 1 点体力，交付一单恢复 10 点，达到上限后停止恢复。</p></article>
+<article><h3>看不到购买按钮怎么办？</h3>
+<p>在正常游玩中完成第三单，选好第一杯水交给谁，再看完对话。保留至少 1 点体力，打开「港口补给」，等面板上的操作处理完毕，「港务长执照」旁显示当地价格后再点。已有执照时面板会显示持有状态。若价格一直没出现，请检查网络和 App Store 是否可用。</p></article>
+<article><h3>港务长执照可以做什么？</h3>
+<p>执照可自愿一次性买断。有领取额度时，可直接领券并跳过广告。第二夜结算后，可从「布置码头」选择「星鲸夜景」。</p></article>
+<article><h3>为什么暂时不能领券？</h3>
+<p>每份本地存档通过广告和执照合计每天最多领 3 张券，按 UTC 零时重置，即日本时间上午 9 时。第 18 单后暂停，进入食堂时恢复。第 27 单后再次暂停，重玩可以使用当天剩余额度。没有可用广告也能继续游玩。</p></article>
+<article><h3>怎么恢复购买？</h3>
+<p>联网并使用购买时的 Apple 账户，在「港口补给」点「恢复购买」。游戏初期也能操作。恢复范围是执照权益，剧情进度和已有补给券保存在本机。</p></article>
+<article><h3>联系开发者</h3>
+<p>请发邮件至 <a href="mailto:jiejuefuyou@gmail.com">jiejuefuyou@gmail.com</a>，附上手机型号、iOS 版本、游戏版本、所在夜晚、订单和出现问题前的操作。请勿发送密码、验证码或支付信息。</p></article>
+
+</div>
+
+</section>
+<section id="privacy">
+<div lang="en" data-copy>
+<h2>Privacy policy</h2>
+<article><h3>Local progress</h3>
+<p>You can play without a game account. The game keeps your story, collection, tickets and settings on the device. It has no in-game cloud sync. Deleting the app and its data removes the local save. Manage system backups separately.</p></article>
+<article><h3>Optional ads</h3>
+<p>If you choose a rewarded ad, Google’s User Messaging Platform checks your consent settings and may show a form. The game requests an ad only when permitted. It disables ad personalization, the publisher first-party ID and automatic coarse location collection in the Google Mobile Ads settings. When available, open Harbor supplies and choose “Ad privacy” to review or withdraw your choices.</p></article>
+<article><h3>Data used for ads</h3>
+<p>Google and its ad partners may process your IP address and the region inferred from it, device identifiers, ad views and interactions, app performance, diagnostics, crash reports and consent choices. They use these to deliver and measure ads, diagnose problems, improve performance and prevent invalid traffic. This can also apply to non-personalized ads.</p></article>
+<article><h3>Purchases and support</h3>
+<p>Apple handles payment. The game uses StoreKit to verify transactions and the license. The developer does not receive your card details. If you email us, we use your address and message to handle your request. We keep your address and message only as long as needed to provide support and meet applicable obligations. For access, correction or deletion, email <a href="mailto:jiejuefuyou+privacy@gmail.com">jiejuefuyou+privacy@gmail.com</a> at any time. For data held by Apple or Google, see their privacy controls and retention policies below.</p></article>
+<article><h3>This page</h3>
+<p>GitHub Pages hosts this page and may log requests such as your IP address, browser and requested URL. This page has no analytics or advertising scripts.</p></article>
+<ul class="refs"><li><a href="https://policies.google.com/technologies/partner-sites?hl=en">Google services on partner apps</a></li><li><a href="https://policies.google.com/privacy?hl=en">Google privacy and retention</a></li><li><a href="https://www.apple.com/legal/privacy/">Apple privacy</a></li><li><a href="https://reportaproblem.apple.com/">Apple purchase support</a></li></ul>
+</div>
+<div lang="ja" data-copy>
+<h2>プライバシーポリシー</h2>
+<article><h3>端末内のデータ</h3>
+<p>ゲームアカウントは不要です。進行状況、コレクション、補給券、設定は端末に保存されます。ゲーム内のクラウド同期はありません。アプリとそのデータを削除すると端末内のセーブデータも消えます。端末のバックアップは別途管理してください。</p></article>
+<article><h3>任意の広告</h3>
+<p>広告視聴を選ぶと、Google の User Messaging Platform が同意状況を確認し、必要な場合にフォームを表示します。許可された場合のみ広告をリクエストします。Google Mobile Ads の設定で広告のパーソナライズ、パブリッシャーのファーストパーティ ID、おおよその位置情報の自動収集を無効にしています。「港の補給」に「広告のプライバシー」が表示される場合は、そこから同意内容の変更や撤回ができます。</p></article>
+<article><h3>広告に使われる情報</h3>
+<p>Google と広告パートナーは、広告の配信や効果測定、不具合の診断、性能の改善、不正なトラフィックの防止のため、IP アドレスとそこから推定した地域、端末識別子、広告の表示と操作、アプリの性能、診断・クラッシュ情報、同意内容を処理することがあります。パーソナライズされていない広告でも同様です。</p></article>
+<article><h3>購入とサポート</h3>
+<p>決済は Apple が処理し、ゲームは StoreKit で取引とライセンスを確認します。開発者にカード情報は届きません。お問い合わせのメールアドレスと本文は、ご返信や問題の解決に使用します。サポートの提供と適用される義務の履行に必要な期間に限り保管します。開示、訂正、削除はいつでも <a href="mailto:jiejuefuyou+privacy@gmail.com">jiejuefuyou+privacy@gmail.com</a> にご連絡ください。Apple と Google が管理する情報の保存や設定については下記をご覧ください。</p></article>
+<article><h3>このページについて</h3>
+<p>配信元の GitHub Pages は IP アドレス、ブラウザ情報、リクエスト先の URL などを記録することがあります。このページにはアクセス解析や広告のスクリプトはありません。</p></article>
+<ul class="refs"><li><a href="https://policies.google.com/technologies/partner-sites?hl=ja">アプリでの Google の情報利用</a></li><li><a href="https://policies.google.com/privacy?hl=ja">Google のプライバシーと保存期間</a></li><li><a href="https://www.apple.com/legal/privacy/">Apple のプライバシー</a></li><li><a href="https://reportaproblem.apple.com/">Apple への購入のお問い合わせ</a></li></ul>
+</div>
+<div lang="zh-Hans" data-copy>
+<h2>隐私政策</h2>
+<article><h3>本机存档</h3>
+<p>游戏无需注册。剧情、收藏、补给券和设置保存在设备上，游戏内没有云同步。删除应用和数据会移除本机存档。系统备份需单独管理。</p></article>
+<article><h3>自选广告</h3>
+<p>选择观看激励广告时，Google 的 User Messaging Platform 会检查同意状态，并按需显示表单。应用在获准后才请求广告。游戏在 Google Mobile Ads 配置里关闭了广告个性化、发布商第一方标识和自动收集大致位置的功能。「港口补给」里出现「广告隐私选项」时，可从这里修改或撤回选择。</p></article>
+<article><h3>广告涉及的信息</h3>
+<p>Google 和广告合作方可能处理 IP 地址及据此推断的地区、设备标识、广告展示与操作、应用性能、诊断与崩溃记录及同意选项。这些数据用于投放和衡量广告、排查故障、改善性能和防范无效流量。非个性化广告也可能涉及这些处理。</p></article>
+<article><h3>购买和客服</h3>
+<p>Apple 处理付款。游戏通过 StoreKit 核实交易和执照权益。开发者不会收到你的银行卡资料。若发邮件求助，我们用你的邮箱和来信处理请求。我们只在提供支持和履行适用义务所需的时间内保留这些信息。可随时写信到 <a href="mailto:jiejuefuyou+privacy@gmail.com">jiejuefuyou+privacy@gmail.com</a> 申请查询、更正或删除。Apple 和 Google 管理的数据可通过下方政策了解保存期限和管理方式。</p></article>
+<article><h3>关于本页</h3>
+<p>本页由 GitHub Pages 托管。服务商可能记录 IP 地址、浏览器信息和请求网址。本页没有统计或广告脚本。</p></article>
+<ul class="refs"><li><a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 在合作应用中如何使用信息</a></li><li><a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私和数据保留政策</a></li><li><a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a></li><li><a href="https://reportaproblem.apple.com/">向 Apple 查询购买问题</a></li></ul>
+</div>
+
+</section>
+</main>
+<footer class="frame">
+<div lang="en" data-copy>
+<span>Updated January 2, 2027</span> <a href="aftertide.html">Aftertide Aquarium · earlier browser demo and its own privacy notice</a>
+</div>
+<div lang="ja" data-copy>
+<span>2027年1月2日更新</span> <a href="aftertide.html">潮の果ての水族館 · 旧ブラウザ体験版と専用のプライバシー説明</a>
+</div>
+<div lang="zh-Hans" data-copy>
+<span>更新于 2027 年 1 月 2 日</span> <a href="aftertide.html">末潮水族馆 · 旧版网页试玩及其独立隐私说明</a>
+</div>
+
+</footer>
+</body>
+</html>
